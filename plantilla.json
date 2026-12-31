@@ -1,0 +1,67 @@
+{
+  "real": false,
+  "aprobada": false,
+  "permiso_publicacion": false,
+  "titulo": "",
+  "municipio": "",
+  "publicar_municipio": false,
+  "pregunta": "",
+  "punto_de_partida": "",
+  "decision": "",
+  "detalle": "",
+  "resultado": "",
+  "comparables": false,
+  "fotos": [
+    {
+      "fase": "antes",
+      "src": "",
+      "ancho": 0,
+      "alto": 0,
+      "pie": "",
+      "alt": "",
+      "autoria": "",
+      "real": false,
+      "permiso": false,
+      "privacidad_revisada": false
+    },
+    {
+      "fase": "durante",
+      "src": "",
+      "ancho": 0,
+      "alto": 0,
+      "pie": "",
+      "alt": "",
+      "autoria": "",
+      "real": false,
+      "permiso": false,
+      "privacidad_revisada": false
+    },
+    {
+      "fase": "despues",
+      "src": "",
+      "ancho": 0,
+      "alto": 0,
+      "pie": "",
+      "alt": "",
+      "autoria": "",
+      "real": false,
+      "permiso": false,
+      "privacidad_revisada": false
+    },
+    {
+      "fase": "detalle",
+      "src": "",
+      "ancho": 0,
+      "alto": 0,
+      "pie": "",
+      "alt": "",
+      "autoria": "",
+      "real": false,
+      "permiso": false,
+      "privacidad_revisada": false
+    }
+  ],
+  "servicio": "",
+  "ruta_servicio": "",
+  "consulta_whatsapp": ""
+}

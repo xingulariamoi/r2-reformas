@@ -1,0 +1,77 @@
+.r2-obra {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.r2-obra p { max-inline-size: 65ch; line-height: 1.65; }
+.r2-obra .r2-foto { margin: 1.5rem 0; }
+.r2-obra .r2-foto img { display: block; width: 100%; height: auto; }
+.r2-obra figcaption { margin-top: .65rem; line-height: 1.5; }
+.r2-obra figcaption strong { margin-inline-end: .5em; }
+.r2-obra figcaption small { display: block; font-size: .875rem; }
+.r2-obra .r2-mandos[hidden] { display: none; }
+
+/* Sin CSS compatible o sin JS, las dos figuras siguen en el flujo. */
+@supports (display: grid) and (display: contents) and (clip-path: inset(0)) {
+  .r2-obra [data-r2-comparador] { --r2-listo: 1; margin-block: 1.5rem; }
+  .r2-obra [data-activo] .r2-par {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+  }
+  .r2-obra [data-activo] .r2-foto { display: contents; }
+  .r2-obra [data-activo] .r2-foto img { grid-area: 1 / 1; }
+  .r2-obra [data-activo] [data-fase="antes"] img {
+    z-index: 1;
+    clip-path: inset(0 calc(100% - var(--r2-corte)) 0 0);
+  }
+  .r2-obra [data-dividido] .r2-par::after {
+    content: "";
+    grid-area: 1 / 1;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent calc(var(--r2-corte) - 2px),
+      #152929 calc(var(--r2-corte) - 2px) calc(var(--r2-corte) - 1px),
+      white calc(var(--r2-corte) - 1px) calc(var(--r2-corte) + 1px),
+      #152929 calc(var(--r2-corte) + 1px) calc(var(--r2-corte) + 2px),
+      transparent calc(var(--r2-corte) + 2px));
+  }
+  .r2-obra [data-activo] .r2-mandos {
+    margin-top: 1rem;
+    padding: 1rem;
+    color: #152929;
+    background: #f5f4ef;
+  }
+  .r2-obra .r2-mandos label { display: block; line-height: 1.5; }
+  .r2-obra .r2-mandos input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: .25rem 0;
+    height: 48px;
+    accent-color: #18453d;
+    touch-action: pan-y pinch-zoom;
+    cursor: pointer;
+  }
+  .r2-obra .r2-opciones { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .r2-obra .r2-opciones button {
+    flex: 1 1 auto;
+    min-height: 48px;
+    padding: .5rem .85rem;
+    color: #152929;
+    background: white;
+    font: inherit;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    cursor: pointer;
+  }
+  .r2-obra .r2-opciones [aria-pressed="true"] {
+    background: #18453d;
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .r2-obra .r2-mandos :focus-visible,
+  .r2-obra a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .r2-obra .r2-mandos :focus-visible { outline-color: #152929; }
+}

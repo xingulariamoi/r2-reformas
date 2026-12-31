@@ -1,3 +1,37 @@
 # R² Reformas
 
-Web de servicios de reforma en Vigo y su entorno.
+Sitio estático para viviendas y comunidades de Vigo y alrededores. La portada y las siete fichas se generan con Python. Las tipografías Manrope y Newsreader se sirven desde el propio dominio. Sus licencias están en `assets`.
+
+## Edición
+
+- En `servicios.json` se encuentran los textos y borradores de WhatsApp de cada especialidad.
+- En `config.json` se mantienen los datos públicos de contacto y del titular. El teléfono sigue el formato internacional sin espacios. El NIF y el domicilio están pendientes de completar.
+- En `build.py` están las plantillas, el mapa de enlaces y la generación del sitemap. En `assets/main.css` se define el diseño.
+- Para un nuevo reportaje, seguir la [guía](GUIA.md) y duplicar [la plantilla](plantilla.json). Los originales, justificantes y borradores no se suben al repositorio público.
+
+## Generación y prueba
+
+Usar Python 3.12 o posterior. El sitio inicial se genera solo con la biblioteca estándar. Para compilar reportajes se necesita Pillow en el entorno de Python.
+
+```sh
+python3 -B -m unittest -v
+python3 -B build.py
+python3 -m http.server 8927 -b 127.0.0.1 -d dist
+```
+
+La salida regenerable es `dist/`. Con el servidor encendido, ejecutar en otra terminal las pruebas de navegación y accesibilidad con Node 22 o superior y Chrome instalado.
+
+```sh
+npm ci
+mkdir -p pruebas
+node qa/check.cjs
+python3 qa/historias.py
+```
+
+La prueba de historias necesita Pillow. Emplea gráficos de colores planos en un directorio temporal. Para comparar la publicación con los archivos locales, usar `python3 qa/public.py https://r2-reformas.pages.dev`. Revisar aparte las redirecciones, el certificado y las posibles transformaciones del dominio.
+
+## Producción
+
+El proyecto de Cloudflare Pages se llama `r2-reformas`. La carga es directa. Los cambios de GitHub no se publican automáticamente. Tras probar, comprimir **el contenido de dist** e incluir `_headers` y `_redirects` en la raíz del ZIP. En Pages elegir el proyecto, crear una implementación de producción y verificar la dirección publicada y el dominio. Con Wrangler autenticado en la cuenta correcta, también puede utilizarse `npx wrangler pages deploy dist --project-name r2-reformas --branch main`.
+
+Cada nueva compilación de producción debe hacerse con todas las fichas y copias aprobadas disponibles. Como los expedientes de fotos se guardan aparte, una copia limpia del repositorio por sí sola no incluye esos materiales. Para retirar una publicación verificar también las URL históricas de despliegue y cachés.

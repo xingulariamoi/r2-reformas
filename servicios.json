@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "pintura",
+    "titulo": "Pintura de viviendas",
+    "intro": "Si la pintura se levanta junto a una ventana, conviene averiguar qué pasa en esa zona antes de volver a pintar.",
+    "valorar": "Rodrigo revisa qué partes están firmes y cuáles hay que sanear. Para elegir el acabado, importa tanto la luz de la habitación como el uso que le das. Piensa, por ejemplo, en los roces de un pasillo estrecho.",
+    "consulta": "Hola, Rodrigo. Quiero pintar [estancias] en [municipio]. Las paredes están [estado actual]."
+  },
+  {
+    "slug": "pladur",
+    "titulo": "Pladur en viviendas",
+    "intro": "¿Quieres separar una zona de trabajo del salón? Antes de decidir dónde va el tabique, piensa por dónde entrarás y qué luz tendrá cada espacio.",
+    "valorar": "Conviene situar las puertas, los enchufes y los muebles en el plano. Si quieres colgar una estantería, es mejor saber dónde irá antes de cerrar el tabique.",
+    "consulta": "Hola, Rodrigo. Quiero hacer un trabajo de pladur en [municipio]. En [estancia] me gustaría [cambio previsto]."
+  },
+  {
+    "slug": "banos",
+    "titulo": "Reforma de baños",
+    "intro": "Si quieres cambiar la bañera por una ducha, merece la pena mirar primero qué azulejos se pueden conservar y hasta dónde llega el alicatado.",
+    "valorar": "Al retirar la bañera puede quedar una franja de pared sin revestir. Conviene decidir cómo cubrirla y cómo rematar la unión entre los azulejos y el plato de ducha para que el agua no se cuele por la junta.",
+    "consulta": "Hola, Rodrigo. Quiero reformar el baño de mi casa en [municipio]. Me gustaría cambiar [elementos] y conservar [lo que sigue en buen estado]."
+  },
+  {
+    "slug": "cocinas",
+    "titulo": "Reforma de cocinas",
+    "intro": "¿Puedes abrir el lavavajillas y seguir pasando por la cocina? Para pensar en una distribución nueva, empieza por lo que te estorba a diario.",
+    "valorar": "Antes de mover el fregadero o la zona de cocción, conviene comparar el espacio que ganas con los cambios que necesitarían las tomas de agua y los enchufes.",
+    "consulta": "Hola, Rodrigo. Quiero reformar mi cocina en [municipio]. Lo que más me cuesta con la distribución actual es [problema]."
+  },
+  {
+    "slug": "electricidad",
+    "titulo": "Instalaciones eléctricas en viviendas",
+    "intro": "Cuando cambias los muebles de sitio, un enchufe puede quedar detrás de un armario y el interruptor, lejos de la cama.",
+    "valorar": "Para decidir qué puntos hace falta cambiar, ayuda saber dónde irán los muebles, qué aparatos conectarás y desde dónde quieres encender y apagar la luz.",
+    "consulta": "Hola, Rodrigo. Quiero consultar un cambio en la instalación eléctrica de mi vivienda en [municipio]. En [estancia] necesito [cambio]."
+  },
+  {
+    "slug": "patios",
+    "titulo": "Pintura de patios de luces y trabajos en altura",
+    "intro": "Si se desprende la pintura del interior del patio de luces, lo primero es revisar el estado de las paredes. Rodrigo valora qué zonas hay que sanear antes de pintar y elige productos de alta calidad a un precio razonable.",
+    "valorar": "La seguridad de quienes trabajan en altura está por encima del precio y del plazo. Si el trabajo no se puede hacer con seguridad, Rodrigo no lo acepta. Si las condiciones cambian, se para.",
+    "consulta": "Hola, Rodrigo. Te escribo por una comunidad de [municipio]. Queremos valorar la pintura del patio de luces. Se trata de [tipo de edificio] y hemos observado [problema]."
+  },
+  {
+    "slug": "tejados",
+    "titulo": "Impermeabilización de tejados",
+    "intro": "¿Hace falta cambiar todo el tejado si hay filtraciones? Lo primero es averiguar por dónde entra el agua y comprobar qué parte del tejado se puede conservar. Si una teja está rota, Rodrigo la sustituye antes de aplicar el tratamiento.",
+    "valorar": "Cuando el estado de la cubierta lo permite, Rodrigo sanea la superficie y aplica el impermeabilizante en varias capas. Así puede proteger el tejado frente a las filtraciones sin tener que cambiar toda la cubierta.",
+    "consulta": "Hola, Rodrigo. Quiero consultar la impermeabilización del tejado de [tipo de vivienda o edificio] en [municipio]. He visto [problema] en [zona] desde [cuándo]."
+  }
+]

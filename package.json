@@ -1,0 +1,1 @@
+{"name":"r2-reformas","private":true,"description":"Pruebas locales de R² Reformas","scripts":{"test":"node qa/check.cjs"},"devDependencies":{"playwright":"1.66.1","@axe-core/playwright":"4.14.1"}}

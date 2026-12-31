@@ -8,3 +8,9 @@ node_modules/
 .wrangler/
 originales/
 pruebas/
+obras/
+assets/obras/
+__pycache__/
+.cloudflare/
+.prueba-*/
+prueba_navegador.cjs
