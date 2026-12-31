@@ -1,10 +1,10 @@
 # R² Reformas
 
-Sitio estático para viviendas y comunidades de Vigo y alrededores. La portada y las siete fichas se generan con Python. Las tipografías Manrope y Newsreader se sirven desde el propio dominio. Sus licencias están en `assets`.
+Sitio estático para viviendas y comunidades de Vigo y alrededores. La portada y las ocho fichas se generan con Python. La fuente Manrope se sirve desde el propio dominio y su licencia está en `assets`. La galería manual de portada presenta tres ilustraciones generadas con IA. El menú y las tres imágenes también se pueden consultar sin JavaScript.
 
 ## Edición
 
-- En `servicios.json` se encuentran los textos y borradores de WhatsApp de cada especialidad.
+- En `servicios.json` se encuentran los textos y borradores de WhatsApp de cada especialidad. El selector de municipio y trabajo genera un borrador local en `assets/consulta.js`. Los mensajes de base deben funcionar por sí solos sin JavaScript y sin campos entre corchetes.
 - En `config.json` se mantienen los datos públicos de contacto y del titular. El teléfono sigue el formato internacional sin espacios. El NIF y el domicilio están pendientes de completar.
 - En `build.py` están las plantillas, el mapa de enlaces y la generación del sitemap. En `assets/main.css` se define el diseño.
 - Para un nuevo reportaje, seguir la [guía](GUIA.md) y duplicar [la plantilla](plantilla.json). Los originales, justificantes y borradores no se suben al repositorio público.
@@ -25,6 +25,9 @@ La salida regenerable es `dist/`. Con el servidor encendido, ejecutar en otra te
 npm ci
 mkdir -p pruebas
 node qa/check.cjs
+node qa/galeria.cjs http://127.0.0.1:8927
+node qa/consulta.cjs http://127.0.0.1:8927
+node qa/cabecera.cjs http://127.0.0.1:8927
 python3 qa/historias.py
 ```
 
@@ -32,6 +35,6 @@ La prueba de historias necesita Pillow. Emplea gráficos de colores planos en un
 
 ## Producción
 
-El proyecto de Cloudflare Pages se llama `r2-reformas`. La carga es directa. Los cambios de GitHub no se publican automáticamente. Tras probar, comprimir **el contenido de dist** e incluir `_headers` y `_redirects` en la raíz del ZIP. En Pages elegir el proyecto, crear una implementación de producción y verificar la dirección publicada y el dominio. Con Wrangler autenticado en la cuenta correcta, también puede utilizarse `npx wrangler pages deploy dist --project-name r2-reformas --branch main`.
+El proyecto de Cloudflare Pages se llama `r2-reformas`. La carga es directa. Los cambios de GitHub no se publican automáticamente. Tras probar, comprimir **el contenido de dist** e conservar `_headers` en la raíz del ZIP. La redirección de www al dominio principal se gestiona mediante una regla en Cloudflare. En Pages elegir el proyecto, crear una implementación de producción y verificar la dirección publicada y el dominio. Con Wrangler autenticado en la cuenta correcta, también puede utilizarse `npx wrangler pages deploy dist --project-name r2-reformas --branch main`.
 
 Cada nueva compilación de producción debe hacerse con todas las fichas y copias aprobadas disponibles. Como los expedientes de fotos se guardan aparte, una copia limpia del repositorio por sí sola no incluye esos materiales. Para retirar una publicación verificar también las URL históricas de despliegue y cachés.

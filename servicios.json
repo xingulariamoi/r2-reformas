@@ -2,50 +2,128 @@
   {
     "slug": "pintura",
     "titulo": "Pintura de viviendas",
-    "intro": "Si la pintura se levanta junto a una ventana, conviene averiguar qué pasa en esa zona antes de volver a pintar.",
-    "valorar": "Rodrigo revisa qué partes están firmes y cuáles hay que sanear. Para elegir el acabado, importa tanto la luz de la habitación como el uso que le das. Piensa, por ejemplo, en los roces de un pasillo estrecho.",
-    "consulta": "Hola, Rodrigo. Quiero pintar [estancias] en [municipio]. Las paredes están [estado actual]."
+    "intro": "¿Se levanta la pintura junto a la ventana? Antes de repintar, comprobamos si hay humedad y hasta dónde llega la pintura suelta. Así sabrás qué paredes necesitan preparación y dónde basta con renovar el color.",
+    "valorar": "En un pasillo estrecho donde rozan bolsas y abrigos interesa una pintura que admita limpiezas frecuentes. En el salón, vale la pena ver cómo cambia el tono elegido con la luz que entra por la ventana.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para la pintura de una vivienda.",
+    "subtitulo": "Un acabado para cada estancia",
+    "orientacion": "¿Qué habitaciones quieres pintar? Cuéntanos si ves manchas, grietas o pintura suelta.",
+    "accion": "Pedir presupuesto de pintura",
+    "opcion": "Pintura de viviendas"
   },
   {
     "slug": "pladur",
     "titulo": "Pladur en viviendas",
-    "intro": "¿Quieres separar una zona de trabajo del salón? Antes de decidir dónde va el tabique, piensa por dónde entrarás y qué luz tendrá cada espacio.",
-    "valorar": "Conviene situar las puertas, los enchufes y los muebles en el plano. Si quieres colgar una estantería, es mejor saber dónde irá antes de cerrar el tabique.",
-    "consulta": "Hola, Rodrigo. Quiero hacer un trabajo de pladur en [municipio]. En [estancia] me gustaría [cambio previsto]."
+    "intro": "Si quieres separar el escritorio del salón, la primera decisión es dónde situar el tabique para que la mesa siga recibiendo luz natural y quede espacio para abrir la puerta.",
+    "valorar": "Saber dónde irán y cuánto pesan permite prever los refuerzos antes de cerrar el tabique. Así evitas tener que abrirlo de nuevo al colocar los muebles.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para un trabajo de tabiquería seca.",
+    "subtitulo": "¿Vas a colgar baldas o un televisor?",
+    "orientacion": "¿Qué espacio quieres dividir y qué uso tendrá cada lado? Indica también dónde están las ventanas.",
+    "accion": "Consultar un tabique de pladur",
+    "opcion": "Pladur y tabiquería seca"
   },
   {
     "slug": "banos",
     "titulo": "Reforma de baños",
-    "intro": "Si quieres cambiar la bañera por una ducha, merece la pena mirar primero qué azulejos se pueden conservar y hasta dónde llega el alicatado.",
-    "valorar": "Al retirar la bañera puede quedar una franja de pared sin revestir. Conviene decidir cómo cubrirla y cómo rematar la unión entre los azulejos y el plato de ducha para que el agua no se cuele por la junta.",
-    "consulta": "Hola, Rodrigo. Quiero reformar el baño de mi casa en [municipio]. Me gustaría cambiar [elementos] y conservar [lo que sigue en buen estado]."
+    "intro": "Cambiar la bañera por una ducha puede dejar una franja de pared sin azulejos. Si el resto está en buen estado, podemos estudiar cómo cubrir ese hueco sin renovar todo el alicatado.",
+    "valorar": "Una opción es dar a la zona de ducha un acabado distinto. Antes de elegirlo, revisamos cómo encaja con la pared existente y cómo sellar la junta con el plato para evitar que se cuele el agua.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para una reforma de baño.",
+    "subtitulo": "¿Y si ya no hay azulejos iguales?",
+    "orientacion": "¿Quieres cambiar solo la bañera o también el suelo, el lavabo y los sanitarios? Dinos qué te gustaría conservar.",
+    "accion": "Pedir presupuesto para el baño",
+    "opcion": "Reforma de baño"
   },
   {
     "slug": "cocinas",
     "titulo": "Reforma de cocinas",
-    "intro": "¿Puedes abrir el lavavajillas y seguir pasando por la cocina? Para pensar en una distribución nueva, empieza por lo que te estorba a diario.",
-    "valorar": "Antes de mover el fregadero o la zona de cocción, conviene comparar el espacio que ganas con los cambios que necesitarían las tomas de agua y los enchufes.",
-    "consulta": "Hola, Rodrigo. Quiero reformar mi cocina en [municipio]. Lo que más me cuesta con la distribución actual es [problema]."
+    "intro": "¿Al abrir el lavavajillas te quedas sin paso? Para ganar espacio, empezamos por comprobar cuánto ocupan las puertas y los cajones abiertos en la zona donde cocinas.",
+    "valorar": "Cambiar el lavavajillas de lado puede implicar mover las tomas de agua, el desagüe y el enchufe. Revisamos esas conexiones para que puedas comparar el coste del cambio con el espacio que ganas.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para una reforma de cocina.",
+    "subtitulo": "El coste de mover los electrodomésticos",
+    "orientacion": "¿Qué te estorba al cocinar? Cuéntanos qué muebles y electrodomésticos te gustaría aprovechar.",
+    "accion": "Consultar la reforma de cocina",
+    "opcion": "Reforma de cocina"
   },
   {
     "slug": "electricidad",
-    "titulo": "Instalaciones eléctricas en viviendas",
-    "intro": "Cuando cambias los muebles de sitio, un enchufe puede quedar detrás de un armario y el interruptor, lejos de la cama.",
-    "valorar": "Para decidir qué puntos hace falta cambiar, ayuda saber dónde irán los muebles, qué aparatos conectarás y desde dónde quieres encender y apagar la luz.",
-    "consulta": "Hola, Rodrigo. Quiero consultar un cambio en la instalación eléctrica de mi vivienda en [municipio]. En [estancia] necesito [cambio]."
+    "titulo": "Instalaciones eléctricas en viviendas de Vigo",
+    "intro": "¿Vas a reformar un piso y dudas si tienes que cambiar toda la instalación eléctrica? Revisamos el cuadro, el cableado y los circuitos existentes para valorar qué puedes conservar y qué tendrás que renovar.",
+    "valorar": "Antes de cerrar las paredes, situamos en el plano la placa, el horno y los demás electrodomésticos. Comprobamos qué tomas y circuitos necesitan y dónde quedará la iluminación de la encimera.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para la instalación eléctrica de mi vivienda.",
+    "subtitulo": "¿Qué cambia si mueves la cocina?",
+    "orientacion": "Dinos en qué municipio está la vivienda, cuántas estancias tiene y si quieres renovar toda la instalación o hacer cambios en una zona concreta.",
+    "accion": "Pedir presupuesto de electricidad",
+    "bloques": [
+      [
+        "Enchufes y puntos de luz",
+        "Con la cama, el escritorio y los armarios ya situados en el plano, es más fácil ver qué enchufes quedarán tapados o dónde falta un interruptor. Ese es el momento de decidir si quieres apagar la luz desde la cama o conectar el ordenador sin cruzar un cable por la habitación."
+      ],
+      [
+        "Electricidad, calefacción y aerotermia",
+        "Si tienes previsto instalar aerotermia, conviene valorar sus necesidades eléctricas junto con las del resto de la vivienda. Así se puede incluir la alimentación del equipo en el presupuesto antes de pintar."
+      ],
+      [
+        "Presupuesto para renovar la instalación eléctrica",
+        "Para comparar propuestas, fíjate en qué incluyen del cuadro y el cableado, cuántos puntos de luz y enchufes se han previsto y quién dejará reparadas y pintadas las paredes."
+      ]
+    ],
+    "opcion": "Electricidad"
   },
   {
     "slug": "patios",
     "titulo": "Pintura de patios de luces y trabajos en altura",
-    "intro": "Si se desprende la pintura del interior del patio de luces, lo primero es revisar el estado de las paredes. Rodrigo valora qué zonas hay que sanear antes de pintar y elige productos de alta calidad a un precio razonable.",
-    "valorar": "La seguridad de quienes trabajan en altura está por encima del precio y del plazo. Si el trabajo no se puede hacer con seguridad, Rodrigo no lo acepta. Si las condiciones cambian, se para.",
-    "consulta": "Hola, Rodrigo. Te escribo por una comunidad de [municipio]. Queremos valorar la pintura del patio de luces. Se trata de [tipo de edificio] y hemos observado [problema]."
+    "intro": "Una mano de pintura puede durar poco si hay humedad o la capa anterior se desprende. Antes de presupuestar, revisamos qué zonas necesitan saneado y si hay que resolver primero el origen de la humedad.",
+    "valorar": "Para comparar presupuestos, comprobad qué paredes incluye cada uno, cómo se van a preparar y qué pintura se propone. En un mismo patio, una pared expuesta a la lluvia puede necesitar un acabado distinto al de una zona resguardada. Elegimos la pintura por su adherencia y resistencia en cada zona, ajustando el coste a lo que necesita la finca.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para la pintura del patio de luces de una comunidad.",
+    "subtitulo": "¿Qué conviene llevar a la junta?",
+    "orientacion": "¿En qué plantas se ve el daño? Indica el municipio, el tipo de edificio y lo que se aprecia desde un lugar seguro.",
+    "accion": "Pedir presupuesto para el patio",
+    "pregunta": "¿Por qué vuelve a levantarse la pintura del patio?",
+    "seguridad": "La seguridad en altura está por encima del precio y del plazo. Si no podemos trabajar con seguridad, no aceptamos el encargo. Si las condiciones dejan de ser seguras, paramos.",
+    "opcion": "Pintura de patios de luces"
   },
   {
     "slug": "tejados",
     "titulo": "Impermeabilización de tejados",
-    "intro": "¿Hace falta cambiar todo el tejado si hay filtraciones? Lo primero es averiguar por dónde entra el agua y comprobar qué parte del tejado se puede conservar. Si una teja está rota, Rodrigo la sustituye antes de aplicar el tratamiento.",
-    "valorar": "Cuando el estado de la cubierta lo permite, Rodrigo sanea la superficie y aplica el impermeabilizante en varias capas. Así puede proteger el tejado frente a las filtraciones sin tener que cambiar toda la cubierta.",
-    "consulta": "Hola, Rodrigo. Quiero consultar la impermeabilización del tejado de [tipo de vivienda o edificio] en [municipio]. He visto [problema] en [zona] desde [cuándo]."
+    "intro": "Lo primero es averiguar por dónde entra el agua y comprobar qué parte del tejado podemos conservar. Si una teja está rota, la sustituimos antes de aplicar el tratamiento.",
+    "valorar": "Cuando el estado de la cubierta lo permite, saneamos la superficie y aplicamos el impermeabilizante en varias capas. Así podemos proteger el tejado frente a las filtraciones sin tener que cambiar toda la cubierta.",
+    "consulta": "Hola. Me gustaría pedir presupuesto para la impermeabilización de un tejado.",
+    "subtitulo": "Saneado y aplicación por capas",
+    "orientacion": "¿Dónde se aprecia la filtración y desde cuándo? Indica el municipio y el tipo de vivienda o edificio. No subas al tejado para hacer fotos.",
+    "accion": "Consultar una filtración",
+    "pregunta": "¿Hace falta cambiar todo el tejado si hay filtraciones?",
+    "opcion": "Impermeabilización de tejados"
+  },
+  {
+    "slug": "integral",
+    "titulo": "Reforma integral de vivienda en Vigo",
+    "intro": "Nos encargamos de la reforma completa de tu piso o casa, desde la distribución de las habitaciones y las instalaciones hasta la última mano de pintura.",
+    "subtitulo": "¿Qué quieres cambiar de tu casa?",
+    "valorar": "Si la cocina se te queda pequeña, quizá quieras abrirla al salón. Antes de decidir qué pared mover, revisamos la distribución, por dónde pasan las instalaciones y qué elementos merece la pena conservar.",
+    "bloques": [
+      [
+        "Tabiquería seca, paredes y techos",
+        "Con tabiques de pladur podemos separar una zona de trabajo o hacer sitio para un vestidor. Al definir las paredes y los falsos techos dejamos previstos los pasos de las instalaciones y los puntos de luz."
+      ],
+      [
+        "Fontanería, baños y cocina",
+        "Mover un fregadero o sustituir la bañera por una ducha afecta a las tomas de agua y a los desagües. Comprobamos su recorrido antes de elegir la distribución definitiva y colocar los revestimientos."
+      ],
+      [
+        "Calefacción y aerotermia",
+        "Valoramos si te conviene conservar la calefacción actual o instalar aerotermia. Para elegir, revisamos el espacio disponible, los equipos existentes y las necesidades de calefacción y agua caliente de tu vivienda."
+      ],
+      [
+        "Electricidad e iluminación",
+        "Planificamos el cuadro, los circuitos, los enchufes y las luces según la nueva distribución. Si cambias la cocina o la calefacción, incluimos también las conexiones que necesitarán los equipos."
+      ],
+      [
+        "Pintura y acabados",
+        "Una vez cerrados los pasos de las instalaciones, preparamos las paredes y los techos para pintar. Acordamos contigo el acabado y repasamos las uniones con puertas, rodapiés y revestimientos."
+      ]
+    ],
+    "orientacion": "Para pedir presupuesto, indica el municipio, la superficie aproximada y qué te gustaría cambiar. Si todavía dudas entre reformar todo el piso o empezar por unas estancias, cuéntanos qué te preocupa más.",
+    "accion": "Consultar una reforma integral",
+    "consulta": "Hola. Me gustaría pedir presupuesto para una reforma integral de vivienda.",
+    "opcion": "Reforma integral"
   }
 ]

@@ -88,7 +88,7 @@ def _cierre(o):
     numero = o.get("whatsapp")
     if isinstance(numero, str) and re.fullmatch(r"[1-9][0-9]{7,14}", numero):
         mensaje = quote(o["consulta_whatsapp"], safe="")
-        cierre += f'<a href="https://wa.me/{numero}?text={mensaje}">Mándame un WhatsApp</a>'
+        cierre += f'<a href="https://wa.me/{numero}?text={mensaje}">Consultar por WhatsApp</a>'
     return cierre + '</footer>'
 
 

@@ -13,11 +13,14 @@ if not re.fullmatch(r"[1-9][0-9]{7,14}",tel):
     raise ValueError("WhatsApp internacional inválido")
 services = {s["slug"]:s for s in json.loads(Path("servicios.json").read_text())}
 links = dict(pintura="/pintura/",pladur="/pladur/",banos="/reforma-de-banos/",cocinas="/reforma-de-cocinas/",
-             electricidad="/instalaciones-electricas/",patios="/patios-de-luces/",tejados="/impermeabilizacion-de-tejados/")
+             electricidad="/instalaciones-electricas/",patios="/patios-de-luces/",tejados="/impermeabilizacion-de-tejados/",integral="/reformas-integrales/")
 pics = dict(portada="Un vano de madera comunica el comedor con un salón iluminado de lado.",
             bano="Encuentro de los azulejos verdes con el plato blanco de ducha y la mampara de vidrio.",
             patio="Patio de luces visto desde abajo, con paredes claras, ventanas y una bajante lateral.",
-            tejado="Hileras de tejas de barro sobre una cubierta inclinada.")
+            tejado="Hileras de tejas rojizas sobre una cubierta inclinada.")
+pics.update(cocina="Encimera clara bajo dos ventanas y muebles en tonos de madera.",
+            estudio="Mesa y baldas en un hueco del tabique junto a la ventana.",
+            luz="Mecanismos de luz junto a un paso de madera en un pasillo iluminado.")
 out = Path("dist")
 if out.is_dir(): shutil.rmtree(out)
 (out/"assets").mkdir(parents=True)
@@ -47,24 +50,48 @@ for path in sorted(Path("obras").glob("*.json")):
 if stories:
     for fn in ("comparador.css","comparador.js"): shutil.copy(fn,out/"assets")
 storylink='<a href="/reportajes/">Reportajes</a>' if stories else ''
-brand='<a class="brand" href="/" aria-label="R² Reformas, inicio"><b>R²</b> Reformas</a>'
-arrow='<span aria-hidden="true">↗</span>'
+brand='<a class="brand" href="/" aria-label="R² Reformas, inicio"><img src="/assets/r2-reformas.webp" alt="R² Reformas" width="660" height="440"></a>'
+arrow='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 12H21M13 4l8 8-8 8"/></svg>'
 chat='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.3 16.9A10 10 0 1 1 7 20.7L2 22z"/><path d="M8.2 6.6 10 10l-1.1 1.3q1.2 2.4 3.9 3.4l1.2-1.5 3.3 1.6c-.6 4.8-7.5 1-9.7-2.7-1.7-2.7-1.3-5 .6-5.5Z" fill="currentColor" stroke-width=".6"/></svg>'
-generic="Hola, Rodrigo. Quiero consultar una reforma en [municipio]. Me gustaría valorar [trabajo]."
-def wa(msg=generic,label="Escribir a Rodrigo por WhatsApp",style="cta"):
+generic="Hola. Me gustaría consultar una reforma."
+areas=["Vigo","Nigrán","Baiona","Cangas","Redondela"]
+options={k:(services[k]["opcion"],services[k]["consulta"]) for k in ("integral","electricidad","banos","cocinas","pintura","pladur","patios","tejados")}
+options.update(fontaneria=("Fontanería","Hola. Quisiera pedir presupuesto para un trabajo de fontanería."),
+               calefaccion=("Calefacción","Hola. Quisiera consultar la instalación de calefacción."),
+               aerotermia=("Aerotermia","Hola. Quisiera consultar la instalación de aerotermia."),
+               superficies=("Paredes y techos","Hola. Quisiera pedir presupuesto para renovar paredes y techos."),
+               comunidad=("Obra en una comunidad","Hola. Me gustaría consultar una obra en una comunidad de propietarios."),
+               otro=("Otro trabajo","Hola. Me gustaría hacer una consulta."))
+def wa(msg=generic,label="Preparar WhatsApp",style="cta"):
     return f'<a class="{style}" href="https://wa.me/{tel}?text={quote(msg,safe="")}">{chat}{label}</a>'
 
-def photo(name,first=False):
-    h = 1788 if name in ("bano","patio") else 967
+towns="".join(f'<option>{town}</option>' for town in areas)
+jobs="".join(f'<option value="{key}" data-msg="{esc(msg)}">{esc(label)}</option>' for key,(label,msg) in options.items())
+dialog=f"""<dialog id="consulta" aria-labelledby="nombre-consulta">
+<div class="cabecera"><h2 id="nombre-consulta">Tu consulta</h2><button type="button" aria-label="Cerrar consulta" id="cerrar">×</button></div>
+<div class="campos">
+<label>Municipio<select id="municipio"><option value="">Elige el municipio</option>{towns}<option value="otro">Otro municipio</option></select></label>
+<label id="localidad" hidden>Nombre del municipio<input id="otro-municipio" autocomplete="address-level2" maxlength="70"></label>
+<label>Trabajo<select id="trabajo"><option value="" data-msg="{esc(generic)}">Elige el trabajo</option>{jobs}</select></label>
+<label id="detalle" hidden>¿Qué necesitas?<input id="otro-trabajo" maxlength="160"></label>
+</div>
+<p class="vista">Tu mensaje</p><div role="status" id="borrador"></div>
+<p class="nota">Los campos son opcionales. Puedes editar el mensaje en WhatsApp.</p>
+<a class="cta" id="continuar" href="https://wa.me/{tel}">{chat}Continuar a WhatsApp</a>
+<a id="directo" href="https://wa.me/{tel}">Abrir WhatsApp sin mensaje</a>
+</dialog>"""
+
+def photo(name,first=False,slide=False):
+    w,small,h=1440,720,(1788 if name in ("bano","patio") else 967)
+    if name in ("cocina","luz","estudio"): w,small,h=1800,840,(1005 if name=="cocina" else 1208)
     loading='fetchpriority="high"' if first else 'loading="lazy"'
-    return f'''<figure class="foto {name}"><img width="1440" height="{h}" {loading} alt="{pics[name]}"
-    src="/assets/{name}.webp" srcset="/assets/{name}-sm.webp 720w, /assets/{name}.webp 1440w" sizes="(max-width: 800px) 94vw, 52vw">
-    <figcaption>Imagen ilustrativa generada con IA</figcaption></figure>'''
+    flag="data-r2-slide" if slide else ""
+    return f"""<figure class="foto {name}" {flag}><img width="{w}" height="{h}" {loading} alt="{pics[name]}"
+    src="/assets/{name}.webp" srcset="/assets/{name}-sm.webp {small}w, /assets/{name}.webp {w}w" sizes="100vw">
+    <figcaption>Imagen ilustrativa generada con IA</figcaption></figure>"""
 
 def item(k,label=""):
     return f'<a class="item" href="{links[k]}">{label or services[k]["titulo"]}{arrow}</a>'
-def section(k):
-    return '<span class="tag">'+k+'</span>'
 def email():
     return f'<!--email_off--><a href="mailto:{esc(cfg["correo"])}">{esc(cfg["correo"])}</a><!--/email_off-->' if cfg["correo"] else ""
 
@@ -76,72 +103,86 @@ def page(url,title,desc,html,msg=generic,index=True):
     filename.parent.mkdir(parents=True,exist_ok=True)
     extra = '<link rel="stylesheet" href="/assets/comparador.css">' if 'r2-obra' in html else ''
     if 'data-r2-comparador' in html: extra+='<script defer src="/assets/comparador.js"></script>'
-    meta={"@context":"https://schema.org","@type":"Organization","name":"R² Reformas","url":origin+"/","telephone":"+"+tel,"areaServed":["Vigo","Nigrán","Baiona","Cangas","Redondela"]}
-    if url in links.values(): meta={"@context":"https://schema.org","@type":"Service","name":title,"url":full,"provider":meta}
+    meta={"@context":"https://schema.org","@type":"Organization","name":"R² Reformas","logo":origin+"/assets/r2-reformas.webp","url":origin+"/","telephone":"+"+tel,"areaServed":areas}
+    if url in links.values(): meta={"@context":"https://schema.org","@type":"Service","name":title,"url":full,"description":desc,"areaServed":meta["areaServed"],"provider":meta}
     filename.write_text(f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · R² Reformas</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{full}"><meta name="robots" content="{'index,follow' if index else 'noindex,follow'}">
 <meta property="og:title" content="{esc(title)} · R² Reformas"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{full}"><meta property="og:locale" content="es_ES">
+<meta property="og:image" content="{origin}/assets/r2-reformas.webp"><meta property="og:image:alt" content="R² Reformas"><meta property="og:type" content="website"><meta property="og:url" content="{full}"><meta property="og:locale" content="es_ES">
 <link rel="icon" href="/assets/icon.svg"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/main.css">{extra}<script defer src="/assets/menu.js"></script>
+{'<script defer src="/assets/galeria.js"></script>' if url=="/" else ""}<noscript><style>#menu{{display:none}}#enlaces{{display:flex;position:static;flex-wrap:wrap;width:100%;order:4}}.bar{{flex-wrap:wrap}}</style></noscript>
 <script type="application/ld+json">{json.dumps(meta,ensure_ascii=False).replace("<",r"\u003c")}</script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="bar wrap">{brand}<button id="menu" aria-controls="enlaces" aria-expanded="false">Menú</button>
-<nav id="enlaces" aria-label="Principal"><a href="/#vivienda">Vivienda</a><a href="/#comunidades">Comunidades</a><a href="{links['tejados']}">Tejados</a>{storylink}<a href="/#rodrigo">Rodrigo</a></nav>{wa(msg,"WhatsApp","cta small")}</header>
+<header class="bar">{brand}<span class="lema">Reformas a otra potencia</span><button id="menu" aria-controls="enlaces" aria-expanded="false">Menú</button>
+<nav id="enlaces" aria-label="Principal"><a href="/#vivienda">Vivienda</a><a href="{links['integral']}">Integrales</a><a href="/#comunidades">Comunidades</a><a href="{links['tejados']}">Tejados</a>{storylink}<a href="{links['electricidad']}">Electricidad</a></nav>{wa(msg,"WhatsApp","cta small")}<a class="movil-luz" href="{links['electricidad']}">Electricidad {arrow}</a></header>
 <main id="contenido">{html}</main>
-<footer class="bottom" id="contacto"><div class="wrap"><div class="contact"><div>{section("Contacto directo")}<h2>¿Qué tienes <em>en mente?</em></h2>
-<p>Cuéntale a Rodrigo qué necesitas y en qué zona. Puedes editar el mensaje antes de enviarlo.</p></div>
-<div>{wa(msg)}<div class="phone">+{tel[:2]} {tel[2:5]} {tel[5:7]} {tel[7:9]} {tel[9:]}</div>{email()}</div></div>
-<p class="areas">Vigo · Nigrán · Baiona · Cangas · Redondela<br>Rodrigo confirma cada desplazamiento según la ubicación de la obra.</p>
-<div class="fine">{brand}<a href="/aviso-legal/">Aviso legal y privacidad</a><a href="#contenido">Volver arriba ↑</a></div></div></footer></body></html>''')
+<footer class="bottom" id="contacto"><div class="contact"><div class="wrap"><h2>¿Qué obra tienes en mente?</h2>
+<p>Elige el municipio y el trabajo. Podrás revisar la consulta antes de enviarla.</p>
+{wa(msg)}</div></div>
+<div class="wrap footerinfo">{brand}<div><a href="tel:+{tel}">+{tel[:2]} {tel[2:5]} {tel[5:7]} {tel[7:9]} {tel[9:]}</a><br>{email()}</div>
+<p>Vigo, Nigrán, Baiona, Cangas y Redondela.<br>¿Estás en otra localidad? Consulta si nos desplazamos.</p></div>
+<div class="wrap fine"><a href="/aviso-legal/">Aviso legal y privacidad</a><a href="#contenido">Volver arriba ↑</a></div></footer>{dialog}<script src="/assets/consulta.js" defer></script></body></html>''')
 
-home=f'''<section class="wrap hero"><div class="intro">{section("Viviendas y comunidades")}
-<h1>Reformas en Vigo <em>y alrededores</em></h1>
-<p>Rodrigo estudia contigo qué merece la pena cambiar, qué se puede conservar y cómo cuidar el acabado sin perder de vista tu presupuesto.</p>
-{wa()}<div class="quick"><a href="{links['banos']}">Baños</a><a href="{links['patios']}">Patios de luces</a><a href="{links['tejados']}">Tejados</a></div></div>{photo("portada",True)}</section>
-<div class="wrap paths" id="servicios"><section id="vivienda">{section("01  /  Vivienda")}<h2>Quiero reformar mi casa</h2>
-{item("banos")}{item("cocinas")}{item("tejados")}{item("pintura")}{item("pladur")}{item("electricidad")}</section>
-<section id="comunidades">{section("02  /  Comunidades")}<h2>Gestiono una comunidad</h2>{item("patios")}{item("tejados")}
-<p>¿Presides la comunidad o administras la finca? Indica el municipio, el tipo de edificio y el problema que habéis observado.</p>
-{wa("Hola, Rodrigo. Gestiono una comunidad en [municipio]. Se trata de [tipo de edificio] y hemos observado [problema].","Consultar por la comunidad","textlink")}</section></div>
-<section class="feature"><div class="wrap split">{photo("tejado")}<div>{section("Impermeabilización de tejados")}
-<h2>¿Hace falta cambiar <em>todo el tejado?</em></h2>
-<p>Una gotera puede tener su origen lejos de la mancha. El primer paso es localizar la entrada de agua y valorar qué parte de la cubierta se puede conservar.</p>{item("tejados","Ver el tratamiento por capas")}</div></div></section>
-<section class="wrap split reverse"><div>{section("Patios de luces y trabajos en altura")}<h2>Antes de pintar, <em>sanear.</em></h2>
-<p>En un patio de luces importa tanto el estado de la pared como la pintura que se elija. La seguridad de quienes trabajan en altura tiene prioridad sobre el precio y el plazo.</p>{item("patios","Valorar el patio de luces")}</div>{photo("patio")}</section>
-<section class="wrap split line" id="rodrigo">{photo("bano")}<div>{section("Reformas Rodrigo")}<h2>El oficio se ve <em>en los detalles.</em></h2>
-<p>R² se lee «erre al cuadrado». Las dos erres son las de Reformas Rodrigo. Es Rodrigo quien valora la obra contigo y quien la realiza.</p>
-<p>Al cambiar una bañera por una ducha, por ejemplo, antes de retirar una sola pieza conviene decidir cómo unir los azulejos que se conservan con el plato nuevo.</p>
-{item("banos","Cómo plantear la reforma del baño")}{storylink}</div></section>'''
-page("/","Reformas en Vigo y alrededores","Reformas de viviendas y comunidades en Vigo. Baños, cocinas, pintura de patios de luces e impermeabilización de tejados. Habla directamente con Rodrigo.",home)
-tips={
-"banos":("¿Qué se queda en el baño?","Indica si quieres cambiar solo la bañera o también el suelo, el lavabo y la distribución.","bano","cocinas"),
-"cocinas":("El espacio que necesitas para moverte","Cuenta qué recorrido se te hace incómodo y qué muebles o electrodomésticos quieres conservar.","","electricidad"),
-"electricidad":("Dónde hacen falta las tomas","Indica qué estancia vas a renovar y qué aparatos vas a utilizar en ella.","","cocinas"),
-"pladur":("Antes de cerrar el tabique","Explica qué espacio quieres dividir y qué uso tendrá cada lado.","","pintura"),
-"pintura":("El estado de la pared","Describe las habitaciones y si observas manchas, grietas o pintura suelta.","","pladur"),
-"patios":("La seguridad va primero","Para valorar el patio, indica el municipio, el tipo de edificio y dónde se desprende la pintura. Si ya hay manchas de humedad, señala cuándo aparecieron.","patio","tejados"),
-"tejados":("Saneado y aplicación por capas","Indica el municipio, el tipo de edificio y dónde y desde cuándo se aprecia la filtración. No subas al tejado para hacer fotos.","tejado","patios")}
+scenes=[("portada","el salón"),("cocina","la cocina"),("estudio","el estudio")]
+gallery="".join(photo(n,i==0,True) for i,(n,_) in enumerate(scenes))
+pick="".join(f'<button type="button" data-r2-ir="{i}" aria-label="Mostrar {label}"><span></span></button>' for i,(_,label) in enumerate(scenes))
+home=f"""<section class="view" data-r2-galeria aria-label="Espacios de vivienda">
+<div class="scene"><h1>Reformas integrales <br>en Vigo y alrededores<span class="dot" aria-hidden="true"></span></h1>
+{gallery}
+<div class="controls" data-r2-controles hidden>
+<button type="button" data-r2-prev aria-label="Imagen anterior">{arrow}</button>{pick}
+<button type="button" data-r2-next aria-label="Imagen siguiente">{arrow}</button></div>
+<span class="sr" data-r2-estado aria-live="polite" aria-atomic="true"></span></div></section>
+<div class="choose" id="servicios"><div class="quick">{item('banos','Baños')}{item('patios','Patios de luces')}{item('tejados','Tejados')}</div>
+<div class="wrap choices"><a href="{links['integral']}">Reforma integral de vivienda {arrow}</a><a href="#comunidades">Obras en la comunidad {arrow}</a></div></div>
+<section class="wrap living" id="vivienda"><h2>De la distribución a la pintura</h2>
+<p>En R² Reformas nos encargamos de la reforma integral de tu vivienda. Redistribuimos los espacios con tabiquería seca, renovamos la fontanería, la electricidad y la calefacción, instalamos aerotermia y terminamos las paredes y los techos con la pintura que elijas.</p>
+<div class="worklinks">{item("electricidad","Instalaciones eléctricas")}{item("integral","Reforma integral")}{item("banos")}{item("cocinas")}{item("pintura","Pintura")}{item("pladur","Pladur")}{item("tejados")}</div>
+{photo("bano")}<div class="decision"><h3>De la bañera a la ducha.<br>¿Qué azulejos se quedan?</h3>
+<p>Al retirar la bañera puede quedar una franja de pared al descubierto. Antes de empezar hay que prever cómo cubrirla y cómo rematar la junta con el plato de ducha.</p>
+{item("banos","Ver opciones para el baño")}</div></section>
+<section class="community" id="comunidades"><div class="wrap"><h2>Tu comunidad</h2>
+<p>¿Ha aparecido una mancha en el último piso después de llover? ¿Cae pintura del patio? Si administras la finca o presides la comunidad, te ayudamos a concretar qué trabajos llevar a la próxima junta.</p>
+<div class="worklinks">{item("patios","Pintura de patios de luces")}{item("tejados")}</div>
+{wa("Hola. Me gustaría consultar una obra en una comunidad de propietarios.","Consultar por WhatsApp","textlink")}</div>
+{photo("patio")}<div class="wrap decision"><h3>Pintura del patio y trabajos en altura</h3>
+<p>¿Basta con pintar o hay que sanear primero? Revisamos las paredes del patio y las condiciones para trabajar en altura. Si el trabajo no se puede hacer con seguridad, no lo hacemos.</p>{item("patios","Qué incluir en el presupuesto del patio")}</div></section>
+<section class="roof">{photo("tejado")}<div class="wrap decision"><h2>¿Hay que cambiar todo el tejado?</h2>
+<p>Si hay goteras, primero localizamos la entrada de agua. Cuando la cubierta se puede conservar, sustituimos las tejas rotas, saneamos la superficie y aplicamos el impermeabilizante en varias capas.</p>
+{item("tejados","Ver la impermeabilización de tejados")}</div></section>
+<section id="oficio"><div class="wrap decision"><h2>¿Qué merece la pena conservar?</h2>
+<p>Un suelo en buen estado o un alicatado que te gusta pueden condicionar el resto de la reforma. Al pedir presupuesto hablas con quien va a hacer la obra y revisáis juntos cómo proteger lo que quieres mantener.</p>
+
+{storylink}</div></section>"""
+page("/","Reformas en Vigo para viviendas y comunidades","Consulta una instalación eléctrica o la reforma de tu vivienda en Vigo. Para comunidades, pintura de patios de luces e impermeabilización de tejados.",home)
+details={
+"banos":("bano","cocinas","Cambio de bañera por ducha y reforma de baños en Vigo. Consulta qué azulejos se pueden conservar y cómo rematar la unión con el plato de ducha."),
+"cocinas":("cocina","electricidad","Reforma de cocinas en Vigo. Estudia cómo ganar espacio de paso y qué muebles, electrodomésticos y conexiones puedes aprovechar."),
+"integral":("portada","electricidad","Reforma integral de pisos y casas en Vigo. Distribución, techos, paredes, electricidad, fontanería, calefacción, aerotermia y pintura. Pide presupuesto."),
+"electricidad":("luz","integral","¿Vas a renovar la instalación eléctrica de tu piso en Vigo? Consulta el presupuesto para cuadro, cableado, enchufes e iluminación de tu vivienda."),
+"pladur":("estudio","pintura","Tabiques de pladur en Vigo para separar estancias. Planifica la entrada de luz, el paso y los refuerzos para baldas y muebles."),
+"pintura":("portada","pladur","Pintura de viviendas en Vigo. Revisamos manchas y pintura suelta antes de pintar. Pide presupuesto para las habitaciones que quieras renovar."),
+"patios":("patio","tejados","Pintura de patios de luces y trabajos en altura para comunidades en Vigo. Qué conviene revisar y qué comparar antes de llevar el presupuesto a la junta."),
+"tejados":("tejado","patios","Impermeabilización de tejados en Vigo. Ante una filtración, revisamos si es posible conservar la cubierta, sustituir tejas rotas y protegerla por capas.")}
 for k,s in services.items():
-    sub,tip,pic,related=tips[k]
+    pic,related,desc=details[k]
     heading=s["titulo"]
     intro=s["intro"]
-    question=""
-    if k=="tejados":
-        q,intro=intro.split("? ",1)
-        question=f'<h2>{q}?</h2>'
-    first=photo(pic,True) if pic else ''
-    title=("Pintura de patios de luces" if k=="patios" else heading)+" en Vigo"
-    desc=("¿Hace falta cambiar todo el tejado si hay filtraciones? Cómo valorar las tejas, preparar la cubierta y aplicar el impermeabilizante por capas en Vigo." if k=="tejados" else intro)
-    action="Consultar la filtración por WhatsApp" if k=="tejados" else "Escribir a Rodrigo por WhatsApp"
-    body=f'''<div class="wrap"><a class="back" href="/#servicios">← Todos los servicios</a>
-    <section class="service {k} {"split" if pic else "typographic"}"><div>{section("Vigo y alrededores")}<h1>{heading}</h1>{question}
-    <p>{intro}</p>{wa(s["consulta"],action)}</div>{first}</section>
-    <div class="paths details"><section><h2>{sub}</h2><p>{s["valorar"]}</p></section>
-    <section><h2>Cómo pedir presupuesto</h2><p>{tip}</p>{wa(s["consulta"],"Consultar por WhatsApp","textlink")}</section></div>
-    <aside>{section("También puede interesarte")}{item(related)}</aside></div>'''
+    question=f'<h2>{s["pregunta"]}</h2>' if s.get("pregunta") else ""
+    safety=f'<h2>Trabajos en altura</h2><p>{s["seguridad"]}</p>' if s.get("seguridad") else ""
+    first=photo(pic,True)
+    title={"patios":"Pintura de patios de luces en Vigo","integral":"Reformas integrales de viviendas en Vigo","electricidad":"Instalaciones eléctricas en Vigo para viviendas","pladur":"Tabiques de pladur en Vigo"}.get(k,heading+" en Vigo")
+    sections="".join(f'<h2>{esc(h)}</h2><p>{esc(p)}</p>' for h,p in s.get("bloques",[]))
+    more={"integral":["banos","cocinas","pladur","pintura"],"electricidad":["cocinas"],"cocinas":["integral"],"banos":["integral"],"pintura":["integral"],"pladur":["electricidad","integral"]}.get(k,[])
+    related_links="".join(item(slug,{"integral":"Reforma integral de vivienda","electricidad":"Instalaciones eléctricas"}.get(slug,"")) for slug in [related,*more])
+    action=s["accion"]+" por WhatsApp"
+    body=f"""<div class="service {k}"><div class="wrap trail"><a href="/#servicios">← Volver a los servicios</a><span>Vigo y alrededores</span></div>
+    {first}<div class="wrap reading"><h1>{heading}</h1>{question}<p class="lead">{intro}</p>
+    <h2>{s["subtitulo"]}</h2><p>{s["valorar"]}</p>{sections}{safety}<h2>Para empezar</h2><p>{s["orientacion"]}</p>
+    {wa(s["consulta"],action)}<aside><h2>También puede interesarte</h2>{related_links}</aside></div></div>"""
     page(links[k],title,desc,body,s["consulta"])
 if stories:
     listing=""
@@ -154,14 +195,14 @@ page("/aviso-legal/","Aviso legal y privacidad","Titular y canales de contacto d
 <h2>Titular</h2><p>{esc(cfg["titular"])} · R² Reformas<br>NIF {esc(cfg["nif"])} {"(pendiente de completar)" if cfg["nif"]=="XXXXXXXX" else ""}<br>
 {esc(cfg["domicilio"]) or "Domicilio profesional pendiente de confirmación."}<br>{email()}</p>
 <h2>Contacto y datos personales</h2>
-<p>Rodrigo atiende las consultas que le envías por correo o WhatsApp. Utiliza los datos de contacto y la información de la obra para responder a tu solicitud y, si lo pides, preparar un presupuesto. El tratamiento se basa en las gestiones previas a la contratación solicitadas por ti. Los datos se conservan mientras se tramita la consulta y, cuando corresponda, durante los plazos legales aplicables.</p>
+<p>El titular atiende las consultas por correo o WhatsApp. Utiliza los datos de contacto y la información de la obra para responder a tu solicitud y, si lo pides, preparar un presupuesto. El tratamiento se basa en las gestiones previas a la contratación solicitadas por ti. Los datos se conservan mientras se tramita la consulta y, cuando corresponda, durante los plazos legales aplicables.</p>
 <p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad de tus datos escribiendo a {email()}. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
 <h2>Navegación</h2><p>Cloudflare sirve la web y procesa información técnica de conexión. Esta web no instala cookies publicitarias ni incorpora herramientas de seguimiento comercial. Los enlaces a WhatsApp abren un servicio externo sujeto a su <a href="https://www.whatsapp.com/legal/privacy-policy-eea">política de privacidad</a>. Tú decides si envías el mensaje.</p>
 <p>Las imágenes identificadas como ilustraciones generadas con IA sirven para explicar los servicios y no acreditan trabajos realizados.</p></div>''',index=False)
 page("/404.html","Página no encontrada","Volver a R² Reformas.",'<div class="wrap legal"><h1>No encontramos esa página</h1><a href="/">Volver a la portada</a></div>',index=False)
 (out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(u)}</loc></url>' for u in urls)+'</urlset>')
 (out/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n")
-(out/"_redirects").write_text(f'https://www.r2reformas.es/* {origin}/:splat 301\n')
+# Cloudflare gestiona la redirección de www mediante una regla del dominio.
 (out/"_headers").write_text("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
