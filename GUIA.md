@@ -1,6 +1,8 @@
 # Reportajes de R² Reformas
 
-MKT-20261231-82 v2 · Módulo editorial para producción pública directa. No hay demostración publicable. La plantilla vacía produce una cadena vacía.
+MKT-20261231-82 v2 · Módulo editorial para producción pública directa. La revista «El oficio se ve en los detalles» tiene su primera edición en `/revista/`. Las tres simulaciones de `revista.py` llevan imágenes de Nano Banana Pro identificadas como ilustraciones y se mantienen fuera del sitemap, con `noindex,follow`. Para retirarlas, establece `simulaciones` en `false` en `config.json`, recompila y publica. La imagen del patio sigue ilustrando el servicio de trabajos verticales.
+
+Las obras documentadas se gestionan por separado en `/reportajes/`. Cuando coinciden ambas ediciones, la revista enlaza a las obras reales. Al retirar las simulaciones, el menú y la portada llevan directamente al archivo si hay fichas autorizadas. Nunca conviertas una simulación en una ficha real.
 
 ## Alta de una historia
 
@@ -10,14 +12,14 @@ MKT-20261231-82 v2 · Módulo editorial para producción pública directa. No ha
 4. En `fotos` dejar una toma `antes` y otra `despues`. Eliminar los objetos completos de `durante` y `detalle` si no existen esas imágenes. Se pueden repetir estas dos fases en orden documental. Para una cubierta se pueden incluir saneado y aplicación por capas solo cuando haya fotografías reales de esos momentos. El servicio de tejados es independiente del reportaje.
 5. Cada foto requiere `src` de la copia pública, `ancho` y `alto` reales en píxeles enteros, `pie` que explique qué se aprecia, `alt` que describa la imagen y `autoria` con el crédito autorizado para mostrar. Usar rutas desde la raíz como `/assets/obras/identificador/antes.webp`, con directorios y nombre en letras ASCII, números, guiones o guiones bajos. Extensiones admitidas en minúscula, avif, webp, jpg, jpeg o png. Marcar en cada foto `real`, `permiso` y `privacidad_revisada` como `true` solo después de comprobarlo y conservar los justificantes en privado.
 6. Dejar `comparables` en `false` si cambia el ángulo, la distancia o el encuadre, o si hay dudas. Se mostrarán fotos en secuencia con pies. Para superponerlas hay que verificar el mismo punto de vista y marcar `true`. El módulo exige además igual proporción. No deformar ni recortar para forzar la coincidencia.
-7. Indicar `servicio`, una `ruta_servicio` interna comprobada o cadena vacía y `consulta_whatsapp` como mensaje editable por el visitante que mencione el servicio y pida su municipio. No guardar un número en la ficha. El archivo `config.json` aporta el teléfono confirmado. Ningún mensaje se envía al cargar el fragmento.
+7. Indicar `servicio`, una `ruta_servicio` interna del catálogo comprobada y `consulta_whatsapp` como mensaje editable por el visitante que mencione el servicio y pida su municipio. No guardar un número en la ficha. El archivo `config.json` aporta el teléfono confirmado. Ningún mensaje se envía al cargar el fragmento.
 8. Tras verificar que la obra es real, que está autorizada para publicación y que se ha validado el reportaje completo, marcar respectivamente `real`, `permiso_publicacion` y `aprobada` como `true`. Revalidar cualquier cambio. Se rechazan campos desconocidos. No usar cadenas de texto ni números para los permisos. La validación comprueba declaraciones, no sustituye la revisión de evidencias, de imágenes o de derechos.
 
 ## Archivos y publicación
 
 Copia la plantilla en `obras/nombre-del-reportaje.json`, usando solo minúsculas sin tildes, dígitos y guiones. Mantén las copias destinadas a la web en `assets/obras/nombre-del-reportaje/`. Las dos carpetas quedan fuera del repositorio público. Conserva una copia de seguridad junto con los originales. El identificador se convierte en la ruta pública del artículo. Usa en `ruta_servicio` el enlace exacto de la ficha, por ejemplo `/impermeabilizacion-de-tejados/`.
 
-Con Pillow instalado, ejecuta `python3 -B build.py`. Se comprueba tamaño de archivo hasta 1,5 MB, dimensiones y ausencia de EXIF y XMP detectables. Revisa también cada imagen visualmente. El índice y el enlace del menú aparecen al aprobar la primera historia y desaparecen al retirar la última. Cambiar una sola bandera de publicación de una foto de una obra ya aprobada impide compilar. Retira primero la aprobación del reportaje para excluirlo. Publica el resultado según el README.
+Con Pillow instalado, ejecuta `python3 -B build.py`. Se comprueba tamaño de archivo hasta 1,5 MB, dimensiones y ausencia de EXIF y XMP detectables. Revisa también cada imagen visualmente. El índice de obras y su enlace aparecen al aprobar la primera historia y desaparecen al retirar la última. Cambiar una sola bandera de publicación de una foto de una obra ya aprobada impide compilar. Retira primero la aprobación del reportaje para excluirlo. Publica el resultado según el README.
 
 ## Comprobación local
 

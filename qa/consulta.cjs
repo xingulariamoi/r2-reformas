@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'), Axe=require('@axe-core/playwright').default,assert=require('node:assert/strict');
 const config=require('../config.json'),base=process.argv[2]||'http://127.0.0.1:8953';
-const paths=['/','/pintura/','/pladur/','/reforma-de-banos/','/reforma-de-cocinas/','/instalaciones-electricas/','/patios-de-luces/','/impermeabilizacion-de-tejados/','/reformas-integrales/'];
-const types=['','pintura','pladur','banos','cocinas','electricidad','patios','tejados','integral'];
+const paths=['/','/pintura/','/pladur/','/reforma-de-banos/','/reforma-de-cocinas/','/instalaciones-electricas/','/patios-de-luces/','/impermeabilizacion-de-tejados/','/reformas-integrales/','/trabajos-verticales/'];
+const types=['','pintura','pladur','banos','cocinas','electricidad','patios','tejados','integral','verticales'];
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try {
@@ -49,11 +49,13 @@ const types=['','pintura','pladur','banos','cocinas','electricidad','patios','te
    }
    if(n===0)await p.keyboard.press('Escape');else await p.locator('#cerrar').click();
    await p.waitForFunction(()=>!document.querySelector('dialog').open);
+   // El evento close del diálogo se entrega de forma asíncrona.
+   await p.waitForFunction(e=>document.activeElement===e,await link.elementHandle(),{timeout:1500});
    assert(await link.evaluate(e=>document.activeElement===e));
   }
  }
  assert.deepEqual(errors,[]);
- console.log(width,'27 accesos, revisión del mensaje y accesibilidad correctos');
+ console.log(width,'30 accesos, revisión del mensaje y accesibilidad correctos');
  await ctx.close();
  }
  const p=await browser.newPage({javaScriptEnabled:false});

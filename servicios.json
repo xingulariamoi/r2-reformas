@@ -125,5 +125,24 @@
     "accion": "Consultar una reforma integral",
     "consulta": "Hola. Me gustaría pedir presupuesto para una reforma integral de vivienda.",
     "opcion": "Reforma integral"
+  },
+  {
+    "slug": "verticales",
+    "titulo": "Trabajos verticales",
+    "opcion": "Trabajos verticales",
+    "consulta": "Hola. Me gustaría consultar un trabajo vertical en mi comunidad.",
+    "accion": "Consultar el acceso",
+    "pregunta": "¿Cómo se llega a esa pared del patio?",
+    "intro": "La pintura se desprende bajo una ventana del cuarto piso y el patio es tan estrecho que apenas cabe una persona en la planta baja. Para presupuestar la reparación hay que saber cómo llegar hasta la pared y qué hay debajo.",
+    "subtitulo": "El acceso también forma parte de la obra",
+    "valorar": "En Vigo y alrededores valoramos trabajos verticales de saneado y pintura en patios de luces. Revisamos los accesos del edificio, las zonas de paso y los elementos que hay que proteger, desde una galería hasta los tendederos de los vecinos.",
+    "bloques": [
+      [
+        "Qué llevar a la junta de propietarios",
+        "Conviene distinguir el coste de llegar a la zona afectada del trabajo en la pared. Así la comunidad puede comparar cuánto supone reparar un paño y qué cambiaría si se pintase todo el patio."
+      ]
+    ],
+    "seguridad": "Antes de aceptar el encargo evaluamos si se puede acceder a la zona y proteger a quienes viven o pasan por debajo. Si el trabajo no se puede hacer con seguridad, no lo hacemos.",
+    "orientacion": "Cuéntanos en qué municipio está la finca, a qué altura se ve el daño y si el patio da a una zona de paso. Si ya tienes una foto, puedes enviarla. No necesitas asomarte ni subir a la cubierta."
   }
 ]

@@ -4,7 +4,7 @@ import tempfile, shutil, json, subprocess, sys
 from PIL import Image
 with tempfile.TemporaryDirectory() as tmp:
     t=Path(tmp)
-    for n in ('build.py','editorial.py','config.json','servicios.json','comparador.css','comparador.js'):
+    for n in ('build.py','revista.py','editorial.py','config.json','servicios.json','comparador.css','comparador.js'):
         shutil.copy(n,t/n)
     (t/'obras').mkdir()
     (t/'assets/obras').mkdir(parents=True)
@@ -33,4 +33,10 @@ with tempfile.TemporaryDirectory() as tmp:
         f.write_text(json.dumps(case))
     subprocess.run([sys.executable,str(t/'build.py')],check=True)
     assert not (t/'dist/reportajes').exists() and not (t/'dist/assets/obras').exists()
+    cfg=json.loads((t/'config.json').read_text())
+    cfg['simulaciones']=False
+    (t/'config.json').write_text(json.dumps(cfg))
+    subprocess.run([sys.executable,str(t/'build.py')],check=True)
+    assert not (t/'dist/revista').exists()
+    assert '/revista/' not in (t/'dist/index.html').read_text()
 print('Correcto. Cero, uno, varios, retirada, secuencia y comparador.')

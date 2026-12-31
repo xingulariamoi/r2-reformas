@@ -75,3 +75,25 @@
   .r2-obra a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   .r2-obra .r2-mandos :focus-visible { outline-color: #152929; }
 }
+
+/* Un pliego por artículo al imprimir la revista. */
+@media print{
+ @page{size:A4;margin:14mm}
+ body:has(.revista) :is(.bar,.bottom,.skip,dialog,.volver,.item,.r2-mandos){display:none!important}
+ .revista .pliego,.revista .apertura{break-inside:avoid;color:#222326;background:white;border:0}
+ .revista .pliego{break-before:page}
+ .revista .edicion,.revista .apertura,.revista .apertura>div,.revista .pliego .edicion{display:block;width:100%;margin:0;padding:0}
+ .revista .apertura h1{font-size:48pt;margin:7mm 0}
+ .revista .apertura .foto{margin-top:7mm}
+ .revista .pliego h2{font-size:30pt}
+ .revista .entradilla{font-size:16pt;margin:5mm 0}
+ .revista .folio{border-top:3pt solid #ff790c;padding-top:4mm;margin-bottom:5mm}
+ .revista .pliego .r2-obra{max-width:none;margin:5mm 0}
+ .revista .r2-obra .r2-par{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+ .revista .r2-obra .r2-par::after{display:none}
+ .revista .r2-obra .r2-par .r2-foto{display:block;margin:0}
+ .revista .r2-obra .r2-par .r2-foto img{clip-path:none}
+ .revista .r2-obra .r2-par figcaption{position:static;clip-path:none;width:auto;height:auto;margin-top:1mm}
+ .revista .lectura p{max-width:none;font-size:12pt;line-height:1.45;margin-top:3mm}
+ .revista .lectura h3{margin-top:5mm;padding-top:3mm}
+}

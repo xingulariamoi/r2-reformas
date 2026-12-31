@@ -65,13 +65,18 @@ def _figura(f):
 
 
 def _comparador(antes, despues):
+    return comparador_html(_figura(antes), _figura(despues))
+
+
+def comparador_html(inicial, final, nombre="Comparar fotografías", corte=50):
+
     return (
-        '<div data-r2-comparador role="group" aria-label="Antes y después">'
-        '<div class="r2-par">' + _figura(antes) + _figura(despues) + '</div>'
+        f'<div data-r2-comparador role="group" aria-label="{escape(nombre)}">'
+        '<div class="r2-par">' + inicial + final + '</div>'
         '<div class="r2-mandos" hidden>'
-        '<label>Porcentaje de la imagen de antes'
-        '<input type="range" min="0" max="100" step="1" value="50" '
-        'aria-valuetext="50 % antes, 50 % después"></label>'
+        f'<label>{escape(nombre)} · Porcentaje de la imagen de antes'
+        f'<input type="range" min="0" max="100" step="1" value="{corte}" '
+        f'aria-valuetext="{corte} % antes, {100-corte} % después"></label>'
         '<div class="r2-opciones">'
         '<button type="button" data-valor="100">Antes</button>'
         '<button type="button" data-valor="50">Mitad y mitad</button>'

@@ -222,3 +222,65 @@ dialog h2{font-size:23px}
 .bar .nav-integral{max-width:6em}
 .bar .lema{max-width:8.6ch}
 }
+
+/* Segundo renglón del menú. Se conserva el acceso móvil a reforma integral. */
+.suplemento{display:contents}
+@media(min-width:861px){
+ .bar nav{display:grid;grid-template-columns:repeat(5,auto);row-gap:0;justify-content:center}
+ .bar nav a{min-height:44px;justify-content:center;line-height:1.15}
+ .suplemento{grid-column:1/-1;display:flex;justify-content:center;gap:clamp(20px,3vw,54px);box-shadow:inset 0 1px #ffffff38}
+ .suplemento a:last-child{color:var(--orange)}
+}
+.revista-verticales img{object-position:center 25%}
+.edicion{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:5vw;margin-inline:var(--gutter);padding-block:var(--space)}
+.folio,.lectura h3{display:block;font:800 clamp(13px,1vw,16px)/1.4 Manrope,Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase}
+.folio{margin-bottom:1.35rem}
+.folio:before{content:'';display:inline-block;width:.8em;height:.8em;margin-right:.65em;background:var(--orange)}
+.revista-umbral figcaption{background:transparent;color:inherit;padding:9px 0}
+#oficio .item{color:var(--orange);margin-top:24px}
+#oficio p,.apertura p{font-size:clamp(17px,1.35vw,22px);line-height:1.55}
+.apertura{grid-template-columns:1fr 1.24fr;padding-block:clamp(44px,5vw,95px)}
+.apertura h1,#oficio h2{font-size:clamp(40px,5vw,84px);line-height:1}
+.sumario{margin-top:32px;border-bottom:1px solid}
+.sumario a{min-height:48px;display:flex;align-items:center;gap:1em;padding:12px 0;border-top:1px solid;font-weight:800;line-height:1.32}
+.sumario a:hover,.volver:hover{text-decoration:underline}
+.sumario b{font-size:.82em;color:#a23f00;letter-spacing:.06em}
+.apertura a[href="/reportajes/"]{display:block;margin-top:1rem;text-decoration:underline}
+.pliego{border-top:1px solid #c1c2c3}
+.pliego .edicion{grid-template-columns:1fr 1fr;grid-template-areas:"imagen titular" "imagen texto";gap:0 clamp(40px,6vw,112px);max-width:1280px;width:90%;margin:auto}
+.pliego header{grid-area:titular;align-self:end}
+.pliego h2{font-size:clamp(40px,4.2vw,70px)}
+.entradilla{font:400 clamp(23px,2vw,33px)/1.32 Georgia,serif;letter-spacing:-.02em;margin-top:.85em}
+.lectura{grid-area:texto;align-self:start;font-size:clamp(17px,1.25vw,20px)}
+.lectura h3{border-top:2px solid var(--orange);padding-top:18px;margin-top:1.6rem}
+.lectura h3+p{margin-top:.4em}
+.lectura .item{display:flex;width:fit-content;margin-top:1em;font-size:1.08em}
+.lectura svg{color:#af4200}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline}
+.pliego:nth-of-type(even){background:var(--ink);color:white}
+.pliego:nth-of-type(even) .edicion{grid-template-areas:"titular imagen" "texto imagen"}
+.pliego:nth-of-type(even) svg{color:var(--orange)}
+.pliego .r2-obra{grid-area:imagen;width:100%;max-width:560px;align-self:center}
+.credito{font-size:14px;margin-bottom:10px;font-weight:700}
+.pliego .r2-obra [data-r2-comparador]{margin:0}
+.pliego [data-activo] figcaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.pliego .r2-obra [data-activo] .r2-mandos{padding:0;margin:0;color:inherit;background:transparent}
+.pliego .r2-obra .r2-mandos label{font-size:0}
+.pliego .r2-obra .r2-mandos input{accent-color:#e55a00;height:44px;margin:0}
+.pliego .r2-obra .r2-opciones{gap:2px}
+.pliego .r2-obra .r2-opciones button{font-size:clamp(13px,1.05vw,16px);font-weight:800;padding:6px;border-radius:0;background:#e8e9ea;border:0;color:var(--dark)}
+.pliego .r2-obra .r2-opciones [aria-pressed=true]{background:var(--orange);text-decoration:none}
+.pliego .r2-obra .r2-mandos :focus-visible{outline:3px solid #bc4800;box-shadow:0 0 0 3px white}
+@media(max-width:800px){
+ .edicion,.apertura,.pliego .edicion,.pliego:nth-of-type(even) .edicion{grid-template-columns:1fr}
+ #oficio .edicion,.apertura{gap:24px}
+ #oficio .foto{order:2}
+ .apertura>div{display:contents}
+ .apertura .folio,.apertura p,.sumario{margin:0}
+ .apertura .foto{grid-row:3}
+ .apertura h1,#oficio h2,.pliego h2{font-size:clamp(36px,9vw,54px)}
+ .pliego .edicion,.pliego:nth-of-type(even) .edicion{grid-template-areas:"titular" "imagen" "texto"}
+ .pliego .r2-obra{margin-top:1.6rem}
+ .entradilla{font-size:23px}
+ .credito{font-size:13px}
+}

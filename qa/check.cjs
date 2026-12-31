@@ -1,6 +1,6 @@
 const { chromium }=require('playwright'), Axe=require('@axe-core/playwright').default,assert=require('node:assert/strict'),fs=require('node:fs');
 const config=require('../config.json'),base=process.argv[2]||'http://127.0.0.1:8927';
-const paths=Array.from(fs.readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname).concat('/aviso-legal/');
+const paths=Array.from(fs.readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname).concat('/aviso-legal/',config.simulaciones?['/revista/']:[]);
 (async()=>{
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try {
