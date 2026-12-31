@@ -1,0 +1,10 @@
+equipo/
+memoria/
+ENCARGO.md
+dist/
+node_modules/
+.DS_Store
+.env*
+.wrangler/
+originales/
+pruebas/
