@@ -10,7 +10,7 @@ try{
  const current=async i=>{
   assert.equal(await p.locator('[data-r2-slide]:visible').count(),1);
   assert.equal(await p.locator('[data-r2-ir][aria-current=true]').getAttribute('data-r2-ir'),String(i));
-  assert.equal(await p.locator('[data-r2-estado]').textContent(),['Salón','Cocina','Estudio','Baño'][i]+' · Imagen '+(i+1)+' de 4');
+  assert.equal(await p.locator('[data-r2-estado]').textContent(),['Baño','Salón','Cocina','Estudio'][i]+' · Imagen '+(i+1)+' de 4');
   await p.locator('[data-r2-slide]:visible img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
   const rect=await p.locator('[data-r2-slide]:visible img:first-child').boundingBox();assert.equal(rect.width,width);
   const title=await p.locator('h1').boundingBox();assert(title.y>=rect.y&&title.y+title.height<=rect.y+rect.height);
@@ -33,7 +33,7 @@ try{
   await slide.press('Home');assert.equal(await slide.inputValue(),'0');
   await slide.press('End');assert.equal(await slide.inputValue(),'100');
   assert(await p.locator('.potencia strong').isVisible());
-  if(i===3 && [390,955].includes(width))await p.screenshot({path:'pruebas/ducha-'+width+'.jpg',quality:90});
+  if(i===0 && [390,955].includes(width))await p.screenshot({path:'pruebas/ducha-'+width+'.jpg',quality:90});
  };
  await current(0);
  for(const i of [3,2,1,0])await check(i);

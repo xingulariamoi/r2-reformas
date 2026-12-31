@@ -33,12 +33,12 @@
     const numero = vista.querySelector("b");
     const arco = vista.querySelector(".carga");
     let toque;
-    function revelar() {
+    function revelar(posicion = barra.valueAsNumber) {
       const valor = barra.valueAsNumber;
       const descripcion = valor + " % después, " + (100 - valor) + " % antes";
       barra.setAttribute("aria-valuetext", descripcion + (valor===100 ? ". R² Reformas a otra potencia" : ""));
-      raiz.style.setProperty("--division", (100-valor)+"%");
-      arco.style.strokeDasharray = valor+" 100";
+      raiz.style.setProperty("--division", (100-posicion)+"%");
+      arco.style.strokeDasharray = posicion+" 100";
       numero.textContent = valor+"%";
       vista.toggleAttribute("data-potencia",valor >= 90);
       vista.querySelector(".inicial").hidden = valor > 72;
@@ -107,7 +107,7 @@
 
     // Si la carga se retrasa, respetar el foco que ya exista en la secuencia.
     const enfocado = paneles.findIndex(panel => panel.contains(document.activeElement));
-    const nombres = ["#salon", "#cocina", "#estudio", "#bano"];
+    const nombres = paneles.map(panel => "#" + panel.dataset.ancla);
     const desdeURL = () => nombres.indexOf(location.hash.toLowerCase());
     mostrar(enfocado < 0 ? Math.max(0, desdeURL()) : enfocado);
     window.addEventListener("hashchange", () => {
@@ -118,6 +118,45 @@
     raiz.setAttribute("data-r2-lista", "");
     vista.hidden=false;
     for (const nodo of [...mandos, ...todos("[data-r2-controles]")]) nodo.hidden = false;
+
+    // Una sola pista al entrar, cuando ya se ven ambas fotografías.
+    const reducido = matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducido.matches || document.hidden || raiz.contains(document.activeElement)) return;
+    const eventos = new AbortController();
+    const opciones = { capture: true, passive: true, signal: eventos.signal };
+    let cuadro, inicio;
+    function detener() {
+      eventos.abort();
+      cancelAnimationFrame(cuadro);
+    }
+    for (const evento of ["pointerdown","focusin","keydown","input"]) {
+      raiz.addEventListener(evento, detener, opciones);
+    }
+    window.addEventListener("hashchange", detener, opciones);
+    window.addEventListener("pagehide", detener, opciones);
+    document.addEventListener("visibilitychange", detener, opciones);
+    reducido.addEventListener("change", detener, opciones);
+    function animar(t) {
+      inicio ??= t;
+      const paso = Math.max(0, (t - inicio - 380) / 550);
+      if (paso >= 3) {
+        barra.value = "50";
+        revelar();
+        detener();
+        return;
+      }
+      const puntos = [50, 60, 46, 50];
+      const i = Math.floor(paso);
+      const suave = (1 - Math.cos((paso - i) * Math.PI)) / 2;
+      const valor = puntos[i] + (puntos[i+1] - puntos[i]) * suave;
+      barra.valueAsNumber = Math.round(valor);
+      revelar(valor);
+      cuadro = requestAnimationFrame(animar);
+    }
+    Promise.all([...paneles[actual].querySelectorAll("img")].map(foto => foto.decode()))
+      .then(() => {
+        if (!eventos.signal.aborted) cuadro = requestAnimationFrame(animar);
+      }).catch(detener);
   }
 
   document.querySelectorAll("[data-r2-galeria]").forEach(activar);

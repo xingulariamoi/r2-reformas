@@ -148,17 +148,18 @@ def page(url,title,desc,html,msg=generic,index=True):
 <div class="wrap fine"><a href="/aviso-legal/">Aviso legal y privacidad</a><a href="#contenido">Volver arriba ↑</a></div></footer>{dialog}<script src="{recursos["consulta.js"]}" defer></script></body></html>''')
 
 scenes=[
+    ("inicio-ducha","banera","Baño","Baño con bañera alta, cortina y azulejos ocres."),
     ("portada","salon","Salón","Salón con paredes empapeladas, suelo de terrazo y carpintería oscura."),
     ("cocina","cocina","Cocina","Cocina con muebles amarillos y azulejos con cenefa."),
     ("estudio","estudio","Estudio","Armario cerrado de madera oscura junto a una ventana."),
-    ("inicio-ducha","banera","Baño","Baño con bañera alta, cortina y azulejos ocres."),
 ]
 pics["inicio-ducha"]="Baño luminoso con plato de ducha blanco, mampara de vidrio y mueble de roble."
 def vista(i,final,inicial,sala,alt):
-    w,small,h=(1440,720,967) if i==0 else (1800,840,1005 if inicial=="cocina" else 1208)
+    w,small,h=(1440,720,967) if inicial=="salon" else (1800,840,1005 if inicial=="cocina" else 1208)
     prioridad='fetchpriority="high"' if not i else 'loading="lazy"'
     antes=f'<img class="previa" width="{w}" height="{h}" {prioridad} alt="{alt}" src="/assets/inicio-{inicial}.webp" srcset="/assets/inicio-{inicial}-sm.webp {small}w, /assets/inicio-{inicial}.webp {w}w" sizes="100vw">'
-    return photo(final,i==0,True).replace('data-r2-slide',f'data-r2-slide data-sala="{sala}"').replace('</figure>',antes+'</figure>')
+    ancla="bano" if inicial=="banera" else inicial
+    return photo(final,i==0,True).replace('data-r2-slide',f'data-r2-slide data-sala="{sala}" data-ancla="{ancla}"').replace('</figure>',antes+'</figure>')
 gallery="".join(vista(i,*scene) for i,scene in enumerate(scenes))
 pick="".join(f'<button type="button" data-r2-ir="{i}" aria-label="Mostrar {label.lower()}">{label}</button>' for i,(_,_,label,_) in enumerate(scenes))
 teaser=""
@@ -190,7 +191,7 @@ home=f"""<section class="view" data-r2-galeria aria-label="Espacios de vivienda"
 <span class="ayuda">Desliza la línea</span><strong>R² Reformas<br><em>a otra potencia</em></strong></div>
 <span class="lado inicial" aria-hidden="true">Antes</span><span class="lado final" aria-hidden="true">Después</span>
 <div class="corte" aria-hidden="true"><span><svg width="32" height="22" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M11 4l-7 7 7 7m10-14 7 7-7 7"/></svg></span></div>
-<input class="deslizador" type="range" dir="rtl" min="0" max="100" value="50" aria-label="Comparar la reforma del salón">
+<input class="deslizador" type="range" dir="rtl" min="0" max="100" value="50" aria-label="Comparar la reforma del baño">
 </div></div>
 <div class="controls" data-r2-controles hidden>
 <button type="button" data-r2-prev aria-label="Imagen anterior">{arrow}</button>{pick}

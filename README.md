@@ -27,6 +27,7 @@ mkdir -p pruebas
 node qa/check.cjs
 node qa/galeria.cjs http://127.0.0.1:8927
 node qa/portada.cjs http://127.0.0.1:8927
+node qa/pista.cjs http://127.0.0.1:8927
 node qa/consulta.cjs http://127.0.0.1:8927
 node qa/cabecera.cjs http://127.0.0.1:8927
 node qa/revista.cjs http://127.0.0.1:8927

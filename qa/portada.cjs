@@ -31,7 +31,8 @@ const base=process.argv[2]||'http://127.0.0.1:8968';
     await p.mouse.move(from,y);await p.mouse.down();await p.mouse.move(to,y,{steps:10});await p.mouse.up()
    }
   };
-  await p.locator('[data-r2-ir="3"]').click();
+  assert.equal(await p.locator('[aria-current=true]').innerText(),'Baño');
+  assert.equal(await p.locator('[data-r2-slide]:visible img[fetchpriority=high]').count(),2);
   await p.locator('[data-r2-slide]:visible img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
   if([390,1440].includes(width))await p.screenshot({path:'pruebas/banera-'+width+'.png'});
   await move(width/2,1);
