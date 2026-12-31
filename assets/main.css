@@ -180,12 +180,16 @@ dialog h2{font-size:clamp(24px,5vw,32px);line-height:1.13}
 #continuar{width:100%;background:var(--orange);color:var(--dark);padding:15px 8px}
 #directo{display:flex;align-items:center;justify-content:center;min-height:46px;font-size:15px;font-weight:700;text-decoration:underline;margin-top:5px}
 .lema{text-wrap:balance}
-.movil-luz{display:none}
-@media(max-width:570px){
-.lema{width:auto;display:flex;align-items:center;padding-block:0;min-height:44px;font-size:clamp(13px,3.8vw,16px)}
-.movil-luz{order:7;display:flex;align-items:center;min-height:44px;gap:4px;font-size:14px;font-weight:800;color:var(--orange)}
-.movil-luz svg{transform:rotate(-42deg);width:17px}
+.movil-integral{display:none}
+@media(max-width:860px){
+.bar{flex-wrap:wrap;row-gap:0}
+.bar:after{content:"";order:5;flex:0 0 100%;height:0}
+.bar nav .nav-integral{display:none}
+.lema{order:6;display:flex;align-items:center;padding:5px 0 5px var(--gutter);min-height:48px;line-height:1.16;font-size:clamp(13px,3.8vw,16px);width:auto;max-width:none;flex:1}
+.movil-integral{order:7;display:flex;align-items:center;justify-content:flex-end;min-height:48px;gap:6px;max-width:57%;line-height:1.18;font-size:clamp(14px,3.7vw,16px);font-weight:800;letter-spacing:-.02em;color:var(--orange);text-align:right;text-wrap:balance}
+.movil-integral svg{transform:rotate(-42deg);width:18px}
 }
+@media(min-width:571px) and (max-width:860px){.lema{flex-basis:42%}.movil-integral{max-width:49%}}
 @media(max-height:650px){
 dialog{max-height:97dvh;padding:10px 15px;border-top-width:4px}
 dialog h2{font-size:23px}
@@ -201,12 +205,7 @@ dialog h2{font-size:23px}
 
 @media(max-width:860px){
 .bar .brand:focus-visible:after{inset:4px 16% 4px 8%}
-.bar nav a:last-child{display:none}
-}
-@media(min-width:571px) and (max-width:860px){
-.movil-luz{display:flex;align-items:center;min-height:44px;color:var(--orange);font-weight:800;font-size:14px}
-.movil-luz svg{width:17px;transform:rotate(-42deg)}
-.lema{font-size:14px}
+
 }
 @media(min-width:861px) and (max-width:1100px){
 .bar nav{gap:12px;font-size:14px}
@@ -215,4 +214,11 @@ dialog h2{font-size:23px}
 @media(min-width:861px) and (max-width:940px){
 .bar .small{padding-inline:10px;gap:6px;font-size:14px}
 .bar nav{gap:10px}
+}
+@media(min-width:861px){
+.nav-integral{line-height:1.16;text-align:center;text-wrap:balance}
+}
+@media(min-width:861px) and (max-width:940px){
+.bar .nav-integral{max-width:6em}
+.bar .lema{max-width:8.6ch}
 }

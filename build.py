@@ -117,7 +117,7 @@ def page(url,title,desc,html,msg=generic,index=True):
 <script type="application/ld+json">{json.dumps(meta,ensure_ascii=False).replace("<",r"\u003c")}</script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="bar">{brand}<span class="lema">Reformas a otra potencia</span><button id="menu" aria-controls="enlaces" aria-expanded="false">Menú</button>
-<nav id="enlaces" aria-label="Principal"><a href="/#vivienda">Vivienda</a><a href="{links['integral']}">Integrales</a><a href="/#comunidades">Comunidades</a><a href="{links['tejados']}">Tejados</a>{storylink}<a href="{links['electricidad']}">Electricidad</a></nav>{wa(msg,"WhatsApp","cta small")}<a class="movil-luz" href="{links['electricidad']}">Electricidad {arrow}</a></header>
+<nav id="enlaces" aria-label="Principal"><a href="/#vivienda">Vivienda</a><a class="nav-integral" href="{links['integral']}">Reformas integrales</a><a href="/#comunidades">Comunidades</a><a href="{links['tejados']}">Tejados</a>{storylink}<a href="{links['electricidad']}">Electricidad</a></nav>{wa(msg,"WhatsApp","cta small")}<a class="movil-integral" href="{links['integral']}"><span>Reforma integral de vivienda</span>{arrow}</a></header>
 <main id="contenido">{html}</main>
 <footer class="bottom" id="contacto"><div class="contact"><div class="wrap"><h2>¿Qué obra tienes en mente?</h2>
 <p>Elige el municipio y el trabajo. Podrás revisar la consulta antes de enviarla.</p>
@@ -140,7 +140,7 @@ home=f"""<section class="view" data-r2-galeria aria-label="Espacios de vivienda"
 <div class="wrap choices"><a href="{links['integral']}">Reforma integral de vivienda {arrow}</a><a href="#comunidades">Obras en la comunidad {arrow}</a></div></div>
 <section class="wrap living" id="vivienda"><h2>De la distribución a la pintura</h2>
 <p>En R² Reformas nos encargamos de la reforma integral de tu vivienda. Redistribuimos los espacios con tabiquería seca, renovamos la fontanería, la electricidad y la calefacción, instalamos aerotermia y terminamos las paredes y los techos con la pintura que elijas.</p>
-<div class="worklinks">{item("electricidad","Instalaciones eléctricas")}{item("integral","Reforma integral")}{item("banos")}{item("cocinas")}{item("pintura","Pintura")}{item("pladur","Pladur")}{item("tejados")}</div>
+<div class="worklinks">{item("integral","Reforma integral de vivienda")}{item("electricidad","Instalaciones eléctricas")}{item("banos")}{item("cocinas")}{item("pintura","Pintura")}{item("pladur","Pladur")}{item("tejados")}</div>
 {photo("bano")}<div class="decision"><h3>De la bañera a la ducha.<br>¿Qué azulejos se quedan?</h3>
 <p>Al retirar la bañera puede quedar una franja de pared al descubierto. Antes de empezar hay que prever cómo cubrirla y cómo rematar la junta con el plato de ducha.</p>
 {item("banos","Ver opciones para el baño")}</div></section>
@@ -162,7 +162,7 @@ details={
 "banos":("bano","cocinas","Cambio de bañera por ducha y reforma de baños en Vigo. Consulta qué azulejos se pueden conservar y cómo rematar la unión con el plato de ducha."),
 "cocinas":("cocina","electricidad","Reforma de cocinas en Vigo. Estudia cómo ganar espacio de paso y qué muebles, electrodomésticos y conexiones puedes aprovechar."),
 "integral":("portada","electricidad","Reforma integral de pisos y casas en Vigo. Distribución, techos, paredes, electricidad, fontanería, calefacción, aerotermia y pintura. Pide presupuesto."),
-"electricidad":("luz","integral","¿Vas a renovar la instalación eléctrica de tu piso en Vigo? Consulta el presupuesto para cuadro, cableado, enchufes e iluminación de tu vivienda."),
+"electricidad":("luz","integral","Pide presupuesto para renovar la instalación eléctrica de tu piso en Vigo o cambiar enchufes, interruptores y puntos de luz. Consulta también trabajos por estancias."),
 "pladur":("estudio","pintura","Tabiques de pladur en Vigo para separar estancias. Planifica la entrada de luz, el paso y los refuerzos para baldas y muebles."),
 "pintura":("portada","pladur","Pintura de viviendas en Vigo. Revisamos manchas y pintura suelta antes de pintar. Pide presupuesto para las habitaciones que quieras renovar."),
 "patios":("patio","tejados","Pintura de patios de luces y trabajos en altura para comunidades en Vigo. Qué conviene revisar y qué comparar antes de llevar el presupuesto a la junta."),
@@ -174,7 +174,7 @@ for k,s in services.items():
     question=f'<h2>{s["pregunta"]}</h2>' if s.get("pregunta") else ""
     safety=f'<h2>Trabajos en altura</h2><p>{s["seguridad"]}</p>' if s.get("seguridad") else ""
     first=photo(pic,True)
-    title={"patios":"Pintura de patios de luces en Vigo","integral":"Reformas integrales de viviendas en Vigo","electricidad":"Instalaciones eléctricas en Vigo para viviendas","pladur":"Tabiques de pladur en Vigo"}.get(k,heading+" en Vigo")
+    title={"patios":"Pintura de patios de luces en Vigo","integral":"Reformas integrales de viviendas en Vigo","electricidad":"Electricista en Vigo para pisos y casas","pladur":"Tabiques de pladur en Vigo"}.get(k,heading+" en Vigo")
     sections="".join(f'<h2>{esc(h)}</h2><p>{esc(p)}</p>' for h,p in s.get("bloques",[]))
     more={"integral":["banos","cocinas","pladur","pintura"],"electricidad":["cocinas"],"cocinas":["integral"],"banos":["integral"],"pintura":["integral"],"pladur":["electricidad","integral"]}.get(k,[])
     related_links="".join(item(slug,{"integral":"Reforma integral de vivienda","electricidad":"Instalaciones eléctricas"}.get(slug,"")) for slug in [related,*more])

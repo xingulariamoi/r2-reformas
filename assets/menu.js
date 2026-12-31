@@ -13,7 +13,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.bar'))show(false)})
 
 // Al cambiar de ancho, el control que tenía foco puede dejar de ser visible.
 const compact = window.matchMedia('(max-width: 860px)');
-const quickElectric = document.querySelector('.movil-luz');
+const quickIntegral = document.querySelector('.movil-integral');
 let previousFocus = null;
 document.addEventListener('focusin',event => { previousFocus = event.target; });
 document.addEventListener('focusout',event => {
@@ -24,10 +24,10 @@ compact.addEventListener('change',event => {
   show(false);
   if (!active) return;
   if (event.matches && nav.contains(active)) {
-    (active.href === quickElectric.href ? quickElectric : button).focus();
+    (active.href === quickIntegral.href ? quickIntegral : button).focus();
   } else if (!event.matches && active === button) {
     nav.querySelector('a').focus();
-  } else if (!event.matches && active === quickElectric) {
-    nav.lastElementChild.focus();
+  } else if (!event.matches && active === quickIntegral) {
+    nav.querySelector('.nav-integral').focus();
   }
 });
