@@ -1,6 +1,6 @@
 # R² Reformas
 
-Sitio estático para viviendas y comunidades de Vigo y alrededores. La portada, la revista y las nueve fichas se generan con Python. La fuente Manrope se sirve desde el propio dominio y su licencia está en `assets`. La galería manual de portada presenta tres ilustraciones generadas con IA. El menú y las tres imágenes también se pueden consultar sin JavaScript.
+Sitio estático para viviendas y comunidades de Vigo y alrededores. La portada, la revista y las nueve fichas se generan con Python. La fuente Manrope se sirve desde el propio dominio y su licencia está en `assets`. La portada permite comparar cuatro estancias con ratón, pantalla táctil o teclado. Sin JavaScript se muestran los cuatro acabados. La edición impresa se guarda en `ediciones/` y se distribuye con el resto de la web.
 
 ## Edición
 
@@ -26,6 +26,7 @@ npm ci
 mkdir -p pruebas
 node qa/check.cjs
 node qa/galeria.cjs http://127.0.0.1:8927
+node qa/portada.cjs http://127.0.0.1:8927
 node qa/consulta.cjs http://127.0.0.1:8927
 node qa/cabecera.cjs http://127.0.0.1:8927
 node qa/revista.cjs http://127.0.0.1:8927

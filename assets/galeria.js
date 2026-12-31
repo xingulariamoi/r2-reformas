@@ -28,6 +28,34 @@
     const [estado] = estados;
     let actual = -1;
 
+    const vista = raiz.querySelector("[data-r2-revela]");
+    const barra = vista.querySelector("input");
+    const numero = vista.querySelector("b");
+    const arco = vista.querySelector(".carga");
+    let toque;
+    function revelar() {
+      const valor = barra.valueAsNumber;
+      const descripcion = valor + " % después, " + (100 - valor) + " % antes";
+      barra.setAttribute("aria-valuetext", descripcion + (valor===100 ? ". R² Reformas a otra potencia" : ""));
+      raiz.style.setProperty("--division", (100-valor)+"%");
+      arco.style.strokeDasharray = valor+" 100";
+      numero.textContent = valor+"%";
+      vista.toggleAttribute("data-potencia",valor >= 90);
+      vista.querySelector(".inicial").hidden = valor > 72;
+      vista.querySelector(".final").hidden = valor < 28;
+
+    }
+    barra.addEventListener("input", () => {
+      raiz.setAttribute("data-ampliado","");
+      revelar();
+    });
+    barra.addEventListener("pointerdown", e => {
+      if(e.isPrimary && e.pointerType==="touch") toque={valor:barra.value,ampliado:raiz.hasAttribute("data-ampliado")};
+    },{passive:true});
+    barra.addEventListener("pointercancel", () => {
+      if(toque!=null) { barra.value=toque.valor; raiz.toggleAttribute("data-ampliado",toque.ampliado); revelar(); toque=null; }
+    });
+    barra.addEventListener("pointerup", () => { toque=null; });
     function mostrar(indice, origen) {
       const nuevo = (indice + total) % total;
       if (nuevo === actual) return;
@@ -43,7 +71,12 @@
         if (i === actual) selectores[i].setAttribute("aria-current", "true");
         else selectores[i].removeAttribute("aria-current");
       });
-      const texto = "Imagen " + (actual + 1) + " de " + total;
+      const sala = paneles[actual].dataset.sala;
+      barra.setAttribute("aria-label", "Comparar la reforma · " + sala);
+      raiz.removeAttribute("data-ampliado");
+      barra.value="50";
+      revelar();
+      const texto = sala + " · Imagen " + (actual + 1) + " de " + total;
       if (estado.textContent !== texto) estado.textContent = texto;
     }
 
@@ -74,8 +107,16 @@
 
     // Si la carga se retrasa, respetar el foco que ya exista en la secuencia.
     const enfocado = paneles.findIndex(panel => panel.contains(document.activeElement));
-    mostrar(enfocado < 0 ? 0 : enfocado);
+    const nombres = ["#salon", "#cocina", "#estudio", "#bano"];
+    const desdeURL = () => nombres.indexOf(location.hash.toLowerCase());
+    mostrar(enfocado < 0 ? Math.max(0, desdeURL()) : enfocado);
+    window.addEventListener("hashchange", () => {
+      if (desdeURL() < 0) return;
+      mostrar(desdeURL());
+      window.scrollTo(0, 0);
+    });
     raiz.setAttribute("data-r2-lista", "");
+    vista.hidden=false;
     for (const nodo of [...mandos, ...todos("[data-r2-controles]")]) nodo.hidden = false;
   }
 

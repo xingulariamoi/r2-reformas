@@ -19,7 +19,7 @@ const titulo='El oficio se ve en los detalles';
   assert.match(await p.locator('meta[name=robots]').getAttribute('content'),/noindex/);
   await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))});
   assert.equal(await p.locator('[data-r2-comparador][data-activo]').count(),3);
-  assert.equal(await p.locator('.pliego .credito').count(),3);
+  assert.equal(await p.locator('.pliego h2').count(),3);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
   assert(!/antes y después/i.test(await p.locator('h1,h2,h3,nav').allInnerTexts().then(a=>a.join(' '))));
   if([390,1440].includes(width))await p.screenshot({path:'pruebas/edicion-'+width+'.jpg',quality:85,fullPage:true});

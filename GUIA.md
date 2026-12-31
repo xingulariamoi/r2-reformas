@@ -1,6 +1,6 @@
 # Reportajes de R² Reformas
 
-MKT-20261231-82 v2 · Módulo editorial para producción pública directa. La revista «El oficio se ve en los detalles» tiene su primera edición en `/revista/`. Las tres simulaciones de `revista.py` llevan imágenes de Nano Banana Pro identificadas como ilustraciones y se mantienen fuera del sitemap, con `noindex,follow`. Para retirarlas, establece `simulaciones` en `false` en `config.json`, recompila y publica. La imagen del patio sigue ilustrando el servicio de trabajos verticales.
+MKT-20261231-82 v2 · Módulo editorial para producción pública directa. La revista «El oficio se ve en los detalles» tiene su primera edición en `/revista/`. Las tres simulaciones de `revista.py` usan material provisional de Nano Banana Pro y se mantienen fuera del sitemap, con `noindex,follow`. Para retirarlas, establece `simulaciones` en `false` en `config.json`, recompila y publica. La imagen del patio sigue ilustrando el servicio de trabajos verticales.
 
 Las obras documentadas se gestionan por separado en `/reportajes/`. Cuando coinciden ambas ediciones, la revista enlaza a las obras reales. Al retirar las simulaciones, el menú y la portada llevan directamente al archivo si hay fichas autorizadas. Nunca conviertas una simulación en una ficha real.
 

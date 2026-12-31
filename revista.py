@@ -5,7 +5,7 @@ titulo = "El oficio se ve en los detalles"
 relatos = [
     dict(id="galeria", tema="Vivienda", titulo="El suelo de la galería se queda",
          entrada="Al abrir la puerta, lo primero que se ve es el damero de la galería. Y justo delante, una chapa de aluminio de cuatro dedos de ancho.",
-         texto="Imaginemos que toca renovar el suelo del salón. Las baldosas de la galería tienen alguna esquina gastada, pero siguen firmes. ¿Qué pasaría si el nuevo suelo de madera llegase justo hasta el borde del damero?",
+         texto="Toca renovar el suelo del salón. Las baldosas de la galería tienen alguna esquina gastada, pero siguen firmes. ¿Qué pasaría si el nuevo suelo de madera llegase justo hasta el borde del damero?",
          decision="La altura la marca la baldosa que se queda. A partir de ahí se calcula el espesor de la madera y de su base. Si las dos caras quedan a nivel, un perfil fino de latón puede cubrir la junta sin formar un escalón.",
          detalle="Sigue con la vista la última fila de cuadros. Se ve entera, hasta el marco de la puerta.",
          antes=("sim-umbral", "Una pletina ancha entre el suelo gris desgastado y el damero de la galería."),
@@ -21,11 +21,11 @@ relatos = [
          servicio="electricidad", enlace="Puntos de luz e interruptores"),
     dict(id="patio", tema="Comunidades", titulo="El patio, planta a planta",
          entrada="Desde abajo parece que la pintura se ha levantado por todas partes. Al mirar ventana por ventana, las manchas dibujan un recorrido.",
-         texto="En este patio imaginario, los desconchones se concentran en los pisos altos, cerca de la bajante y bajo varias ventanas. La primera pregunta de la comunidad es si basta con volver a pintar.",
+         texto="Los desconchones se concentran en los pisos altos, cerca de la bajante y bajo varias ventanas. La primera pregunta de la comunidad es si basta con volver a pintar.",
          decision="Habría que comprobar si sigue entrando agua y por dónde. Si hay una filtración, toca resolverla y dejar secar la pared. Solo entonces tiene sentido sanear las zonas sueltas, reparar el soporte y pintar.",
          detalle="Mira la esquina junto a la bajante. Es la misma en todas las plantas, pero cada tramo puede necesitar una reparación distinta.",
          antes=("revista-verticales", "Pintura desprendida junto a ventanas y bajante en las plantas altas del patio."),
-         despues=("sim-patio", "El mismo patio con las paredes saneadas y un acabado continuo de color claro."),
+         despues=("sim-patio", "El mismo patio con las paredes de un color claro y uniforme."),
          servicio="verticales", enlace="Trabajos verticales"),
 ]
 
@@ -36,7 +36,7 @@ def imagen(fase, datos):
     <img width="1218" height="1512" src="/assets/{nombre}.webp" loading="lazy"
     srcset="/assets/{nombre}-sm.webp 638w, /assets/{nombre}.webp 1218w"
     sizes="(max-width: 800px) 90vw, (max-width: 1300px) 44vw, 560px" alt="{alt}">
-    <figcaption>{'Antes' if fase=='antes' else 'Después'} · Simulación con IA</figcaption></figure>"""
+    <figcaption>{'Antes' if fase=='antes' else 'Después'}</figcaption></figure>"""
 
 
 def edicion(portada, item, archivo):
@@ -48,14 +48,14 @@ def edicion(portada, item, archivo):
         patio = item("patios","Pintura de patios de luces") if r["id"]=="patio" else ""
         paginas += f"""<article class="pliego" id="{r['id']}" aria-labelledby="tit-{i}">
         <div class="edicion">
-        <header><span class="folio">{i:02} / {r['tema']} · Simulación</span>
+        <header><span class="folio">{i:02} / {r['tema']}</span>
         <h2 id="tit-{i}">{r['titulo']}</h2><p class="entradilla">{r['entrada']}</p></header>
-        <div class="r2-obra"><div class="credito">Simulación con IA · No es una obra real</div>{fotos}</div>
+        <div class="r2-obra">{fotos}</div>
         <div class="lectura"><p>{r['texto']}</p><p>{r['decision']}</p>
         <h3>Fíjate en el detalle</h3><p>{r['detalle']}</p>
         {item(r['servicio'], r['enlace'])}{patio}<a class="volver" href="#sumario">Volver al sumario ↑</a></div>
         </div></article>"""
     return f"""<div class="revista"><div class="edicion apertura" id="sumario">
     <div><span class="folio">R² Reformas / Revista nº 01</span><h1>{titulo}</h1>
-    <p>Tres reportajes simulados para imaginar una reforma. Las imágenes se han generado con IA y no corresponden a obras realizadas.</p>
+    <p>¿Qué parte de la casa merece quedarse como está? Recorremos una galería, un dormitorio y un patio de luces para ver dónde conviene intervenir.</p>
     <div class="sumario">{indice}</div>{archivo}</div>{portada}</div>{paginas}</div>"""

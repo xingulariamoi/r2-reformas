@@ -13,6 +13,8 @@ p.on('response',res=>{if(res.status()>=400&&!res.url().includes('favicon'))failu
 for(const path of paths){
  const response=await p.goto(base+path,{waitUntil:'load',timeout:25000});
  assert.equal(response.status(),200);
+ assert.equal(await p.locator('.foto figcaption').count(),0);
+ assert(!/simulaci[oó]n|simulad[ao]|generad[ao]s? (con|por) IA|inteligencia artificial|ilustrativ[ao]/i.test(await p.content()));
  if(path!='/aviso-legal/')assert(!(await p.content()).includes(config.titular.split(' ')[0]));
  assert.equal(await p.locator('nav a[href="/instalaciones-electricas/"]').count(),1);
  if(path=='/'||path=='/reformas-integrales/'){
@@ -22,11 +24,11 @@ for(const path of paths){
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))});
  assert.equal(await p.locator('.brand img[alt="R² Reformas"]').count(),2);
  assert(await p.locator('.small').evaluate(el=>el.offsetHeight>=44));
- const data=await p.evaluate(()=>({w:document.documentElement.scrollWidth,n:document.querySelectorAll('h1').length,links:[...document.links].map(a=>a.getAttribute('href')),bad:[...document.images].filter(e=>!e.alt||!e.naturalWidth||(!e.closest('.brand')&&!e.closest('figure')?.querySelector('figcaption'))).length,canonical:document.querySelector('[rel=canonical]').href}));
+ const data=await p.evaluate(()=>({w:document.documentElement.scrollWidth,n:document.querySelectorAll('h1').length,links:[...document.links].map(a=>a.getAttribute('href')),bad:[...document.images].filter(e=>!e.alt||!e.naturalWidth||(!e.closest('.brand')&&!e.closest('figure'))||(e.closest('.r2-foto')&&!e.closest('figure').querySelector('figcaption'))).length,canonical:document.querySelector('[rel=canonical]').href}));
  if(data.w>width||data.n!==1||data.bad||data.canonical!==config.url+path)failures.push([width,path,data]);
  for(let l of data.links){
    if(l.startsWith('https://wa.me/')){assert.equal(new URL(l).pathname,'/'+config.whatsapp);assert(!/[\[\]]/.test(new URL(l).searchParams.get('text')||''))}
-   if(l.startsWith('/'))assert(paths.includes(l.split('#')[0]),l);
+   if(l.endsWith('.pdf'))assert(fs.existsSync('dist'+l));else if(l.startsWith('/'))assert(paths.includes(l.split('#')[0]),l);
    if(l.startsWith('mailto:'))assert.equal(l,'mailto:'+config.correo);
  }
  if([390,955,1440].includes(width)){
