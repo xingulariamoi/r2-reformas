@@ -8,6 +8,8 @@ with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(n,t/n)
     (t/'obras').mkdir()
     (t/'assets/obras').mkdir(parents=True)
+    for nombre in ('main.css','menu.js','galeria.js','consulta.js'):
+        shutil.copy(Path('assets')/nombre,t/'assets'/nombre)
     for j in range(3):
         case=json.loads(Path('plantilla.json').read_text())
         for k in ['titulo','pregunta','detalle','punto_de_partida','decision','resultado','consulta_whatsapp','servicio']:

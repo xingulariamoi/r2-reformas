@@ -1,5 +1,6 @@
 """Compila exclusivamente los documentos y recursos de publicación."""
 import json, re, shutil, os
+from hashlib import sha256
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import quote
@@ -55,6 +56,15 @@ for path in sorted(Path("obras").glob("*.json")):
     stories["/reportajes/"+path.stem+"/"]=(data,frag)
 if stories or simulaciones:
     for fn in ("comparador.css","comparador.js"): shutil.copy(fn,out/"assets")
+# Cada HTML nuevo solicita su propia versión de CSS y JS, incluso con caché previa.
+recursos = {}
+for archivo in (out/"assets").iterdir():
+    if archivo.suffix in (".css", ".js"):
+        version = sha256(archivo.read_bytes()).hexdigest()[:16]
+        destino = archivo.with_stem(f"{archivo.stem}-{version}")
+        recursos[archivo.name] = "/" + destino.relative_to(out).as_posix()
+        archivo.rename(destino)
+
 storylink='<a href="/reportajes/">Obras reales</a>' if stories else ''
 ruta_revista="/revista/" if simulaciones else "/reportajes/"
 nombre_revista=revista.titulo
@@ -112,8 +122,9 @@ def page(url,title,desc,html,msg=generic,index=True):
     if index: urls.append(full)
     filename=out/url.strip("/")/"index.html" if url!="/404.html" else out/"404.html"
     filename.parent.mkdir(parents=True,exist_ok=True)
-    extra = '<link rel="stylesheet" href="/assets/comparador.css">' if 'r2-obra' in html else ''
-    if 'data-r2-comparador' in html: extra+='<script defer src="/assets/comparador.js"></script>'
+    extra = f'<link rel="stylesheet" href="{recursos["comparador.css"]}">' if 'r2-obra' in html else ''
+    if 'data-r2-comparador' in html: extra+=f'<script defer src="{recursos["comparador.js"]}"></script>'
+    galeria_js = f'<script defer src="{recursos["galeria.js"]}"></script>' if url=="/" else ""
     meta={"@context":"https://schema.org","@type":"Organization","name":"R² Reformas","logo":origin+"/assets/r2-reformas.webp","url":origin+"/","telephone":"+"+tel,"areaServed":areas}
     if url in links.values(): meta={"@context":"https://schema.org","@type":"Service","name":title,"url":full,"description":desc,"areaServed":meta["areaServed"],"provider":meta}
     filename.write_text(f'''<!doctype html>
@@ -123,8 +134,8 @@ def page(url,title,desc,html,msg=generic,index=True):
 <meta property="og:title" content="{esc(title)} · R² Reformas"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{origin}/assets/r2-reformas.webp"><meta property="og:image:alt" content="R² Reformas"><meta property="og:type" content="website"><meta property="og:url" content="{full}"><meta property="og:locale" content="es_ES">
 <link rel="icon" href="/assets/icon.svg"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/main.css">{extra}<script defer src="/assets/menu.js"></script>
-{'<script defer src="/assets/galeria.js"></script>' if url=="/" else ""}<noscript><style>#menu{{display:none}}#enlaces{{display:flex;position:static;flex-wrap:wrap;width:100%;order:4}}.bar{{flex-wrap:wrap}}</style></noscript>
+<link rel="stylesheet" href="{recursos["main.css"]}">{extra}<script defer src="{recursos["menu.js"]}"></script>
+{galeria_js}<noscript><style>#menu{{display:none}}#enlaces{{display:flex;position:static;flex-wrap:wrap;width:100%;order:4}}.bar{{flex-wrap:wrap}}</style></noscript>
 <script type="application/ld+json">{json.dumps(meta,ensure_ascii=False).replace("<",r"\u003c")}</script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="bar">{brand}<span class="lema">Reformas a otra potencia</span><button id="menu" aria-controls="enlaces" aria-expanded="false">Menú</button>
@@ -135,7 +146,7 @@ def page(url,title,desc,html,msg=generic,index=True):
 {wa(msg)}</div></div>
 <div class="wrap footerinfo">{brand}<div><a href="tel:+{tel}">+{tel[:2]} {tel[2:5]} {tel[5:7]} {tel[7:9]} {tel[9:]}</a><br>{email()}</div>
 <p>Vigo, Nigrán, Baiona, Cangas y Redondela.<br>¿Estás en otra localidad? Consulta si nos desplazamos.</p></div>
-<div class="wrap fine"><a href="/aviso-legal/">Aviso legal y privacidad</a><a href="#contenido">Volver arriba ↑</a></div></footer>{dialog}<script src="/assets/consulta.js" defer></script></body></html>''')
+<div class="wrap fine"><a href="/aviso-legal/">Aviso legal y privacidad</a><a href="#contenido">Volver arriba ↑</a></div></footer>{dialog}<script src="{recursos["consulta.js"]}" defer></script></body></html>''')
 
 scenes=[("portada","el salón"),("cocina","la cocina"),("estudio","el estudio")]
 gallery="".join(photo(n,i==0,True) for i,(n,_) in enumerate(scenes))
